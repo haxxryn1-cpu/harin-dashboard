@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>하린님의 하루</title>
+
+<!-- 홈 화면에 추가했을 때 앱처럼 열리게 하는 메타 -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="하린">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FBF6F2">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141110">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+
+<style>
+  :root{
+    --bg:#FBF6F2;
+    --bg-grad-1:#FFE9DD;
+    --bg-grad-2:#F3E6F5;
+    --card:#FFFFFF;
+    --card-2:#FFFDFB;
+    --ink:#2A2320;
+    --ink-2:#574C46;
+    --muted:#8C7F77;
+    --line:rgba(90,70,60,.10);
+    --accent:#E9765C;
+    --accent-soft:#FCE7DF;
+    --rose:#D96A8A;
+    --rose-soft:#FBE3EA;
+    --lav:#8D7BC8;
+    --lav-soft:#EDE8FA;
+    --mint:#3F9A87;
+    --mint-soft:#DFF2ED;
+    --sun:#D99A3B;
+    --sun-soft:#FCF0D9;
+    --shadow:0 1px 2px rgba(70,45,35,.05), 0 10px 28px -16px rgba(70,45,35,.28);
+    --radius:22px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#141110;
+      --bg-grad-1:#2A1C18;
+      --bg-grad-2:#231B26;
+      --card:#1D1918;
+      --card-2:#221D1B;
+      --ink:#F3ECE7;
+      --ink-2:#CFC4BC;
+      --muted:#9C8F87;
+      --line:rgba(255,235,225,.09);
+      --accent:#F08A6B;
+      --accent-soft:#3A2721;
+      --rose:#E68AA4;
+      --rose-soft:#3A2430;
+      --lav:#B3A4E8;
+      --lav-soft:#2A2438;
+      --mint:#5FC0AC;
+      --mint-soft:#1D302C;
+      --sun:#E2B05C;
+      --sun-soft:#33291A;
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 12px 30px -18px rgba(0,0,0,.8);
+    }
+  }
+
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,sans-serif;
+    font-size:15px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    padding-bottom:calc(28px + env(safe-area-inset-bottom));
+  }
+  /* 은은한 배경 빛 */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:-20% -20% auto -20%;
+    height:70vh;
+    background:
+      radial-gradient(45% 45% at 20% 10%, var(--bg-grad-1) 0%, transparent 70%),
+      radial-gradient(45% 45% at 85% 0%, var(--bg-grad-2) 0%, transparent 70%);
+    opacity:.85;
+    pointer-events:none;
+    z-index:0;
+  }
+  @media (prefers-color-scheme: dark){ body::before{opacity:.55} }
+
+  .wrap{
+    position:relative;
+    z-index:1;
+    max-width:520px;
+    margin:0 auto;
+    padding:0 18px;
+    padding-top:calc(14px + env(safe-area-inset-top));
+  }
+
+  /* ── 헤더 ── */
+  .top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 2px 0}
+  .brand{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.14em;color:var(--muted);font-weight:600}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+  .stamp{font-size:11px;color:var(--muted);letter-spacing:.02em}
+
+  .hello{margin:18px 2px 0}
+  .hello h1{
+    margin:0;
+    font-size:26px;
+    line-height:1.32;
+    letter-spacing:-.02em;
+    font-weight:700;
+  }
+  .hello h1 em{font-style:normal;color:var(--accent)}
+  .hello p{margin:6px 0 0;font-size:13.5px;color:var(--ink-2)}
+
+  .nowbar{
+    margin-top:14px;
+    display:flex;align-items:center;gap:10px;
+    padding:11px 14px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    box-shadow:var(--shadow);
+    font-size:13px;
+    color:var(--ink-2);
+  }
+  .nowbar .wx{font-size:18px;line-height:1}
+  .nowbar b{color:var(--ink);font-weight:650}
+  .nowbar .sep{width:1px;height:14px;background:var(--line)}
+  .nowbar .aq{font-size:12px;color:var(--muted)}
+
+  /* ── 공통 섹션 ── */
+  section{margin-top:26px}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 11px}
+  .sec-head h2{
+    margin:0;
+    font-size:13px;
+    letter-spacing:.06em;
+    font-weight:700;
+    color:var(--ink-2);
+  }
+  .sec-head span{font-size:11.5px;color:var(--muted)}
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+  }
+
+  /* ── 가장 가까운 일정 ── */
+  .next{
+    position:relative;
+    overflow:hidden;
+    padding:20px 20px 18px;
+    border-radius:26px;
+    border:1px solid var(--line);
+    background:
+      radial-gradient(120% 140% at 100% 0%, var(--lav-soft) 0%, transparent 55%),
+      linear-gradient(135deg, var(--accent-soft) 0%, var(--card) 62%);
+    box-shadow:var(--shadow);
+  }
+  .next .tag{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:11px;font-weight:700;letter-spacing:.08em;
+    color:var(--accent);
+    background:rgba(255,255,255,.55);
+    border:1px solid var(--line);
+    padding:4px 9px;border-radius:999px;
+  }
+  @media (prefers-color-scheme: dark){ .next .tag{background:rgba(255,255,255,.05)} }
+  .next-main{display:flex;align-items:center;gap:15px;margin-top:13px}
+  .next .big{flex:0 0 auto;min-width:80px;text-align:left}
+  .next .big b{
+    display:block;
+    font-size:31px;
+    line-height:1;
+    font-weight:750;
+    letter-spacing:-.035em;
+    color:var(--accent);
+  }
+  .next .big small{display:block;margin-top:6px;font-size:11px;color:var(--muted);letter-spacing:-.01em}
+  .next-txt{min-width:0}
+  .next h3{margin:0 0 3px;font-size:17px;line-height:1.4;letter-spacing:-.015em}
+  .next .meta{margin:0;font-size:12px;color:var(--ink-2);line-height:1.5}
+  .next .foot{
+    margin-top:14px;
+    display:flex;align-items:center;gap:7px;
+    font-size:12px;color:var(--ink-2);
+    border-top:1px dashed var(--line);
+    padding-top:11px;
+  }
+  .next .foot i{font-style:normal;color:var(--accent)}
+
+  /* ── D-day 리스트 ── */
+  .list{padding:4px 0}
+  .row{
+    display:flex;align-items:center;gap:12px;
+    padding:14px 16px;
+    border-bottom:1px solid var(--line);
+  }
+  .row:last-child{border-bottom:0}
+  .row .bar{width:3px;height:30px;border-radius:99px;background:var(--accent);flex:0 0 auto;opacity:.85}
+  .row.rose .bar{background:var(--rose)}
+  .row.lav .bar{background:var(--lav)}
+  .row.mint .bar{background:var(--mint)}
+  .row.sun .bar{background:var(--sun)}
+  .row .txt{min-width:0;flex:1}
+  .row .t{font-size:14px;font-weight:600;letter-spacing:-.01em;line-height:1.4}
+  .row .s{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .row .d{
+    flex:0 0 auto;
+    min-width:52px;
+    text-align:center;
+    padding:5px 8px;
+    border-radius:12px;
+    font-size:13px;
+    font-weight:750;
+    letter-spacing:-.01em;
+    background:var(--accent-soft);
+    color:var(--accent);
+  }
+  .row.rose .d{background:var(--rose-soft);color:var(--rose)}
+  .row.lav .d{background:var(--lav-soft);color:var(--lav)}
+  .row.mint .d{background:var(--mint-soft);color:var(--mint)}
+  .row.sun .d{background:var(--sun-soft);color:var(--sun)}
+  .row.done{opacity:.45}
+  .row.done .d{background:var(--line);color:var(--muted)}
+  .row.live .d{background:var(--accent);color:#fff}
+
+  /* ── 오늘 챙길 일 ── */
+  .todo{padding:6px 0}
+  .todo .group{padding:12px 16px 2px;font-size:11px;letter-spacing:.1em;color:var(--muted);font-weight:700}
+  .task{
+    display:flex;gap:11px;align-items:flex-start;
+    padding:11px 16px;
+    cursor:pointer;
+    -webkit-user-select:none;user-select:none;
+  }
+  .task + .task{border-top:1px solid var(--line)}
+  .task .box{
+    flex:0 0 auto;width:19px;height:19px;margin-top:1px;
+    border-radius:7px;border:1.6px solid var(--line);
+    background:var(--card-2);
+    display:flex;align-items:center;justify-content:center;
+    transition:.18s ease;
+  }
+  .task .box svg{width:11px;height:11px;opacity:0;transform:scale(.6);transition:.18s ease}
+  .task .box svg path{stroke:#fff;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .task.on .box{background:var(--accent);border-color:var(--accent)}
+  .task.on .box svg{opacity:1;transform:scale(1)}
+  .task .body{min-width:0;flex:1}
+  .task .tt{font-size:14px;font-weight:600;letter-spacing:-.01em}
+  .task .ss{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .task.on .tt{text-decoration:line-through;color:var(--muted);text-decoration-thickness:1.5px}
+  .pill{
+    flex:0 0 auto;align-self:center;
+    font-size:10.5px;font-weight:700;letter-spacing:.02em;
+    padding:3px 7px;border-radius:999px;
+    background:var(--rose-soft);color:var(--rose);
+  }
+  .pill.today{background:var(--accent-soft);color:var(--accent)}
+  .pill.done{background:var(--mint-soft);color:var(--mint)}
+  .pill.wait{background:var(--line);color:var(--muted)}
+
+  /* ── 2단 카드 ── */
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:359px){ .duo{grid-template-columns:1fr} }
+  .mini{padding:16px}
+  .mini .k{font-size:11px;letter-spacing:.08em;color:var(--muted);font-weight:700}
+  .mini .v{font-size:24px;font-weight:750;letter-spacing:-.02em;margin-top:6px;line-height:1.1}
+  .mini .u{font-size:12px;font-weight:600;color:var(--muted);margin-left:2px}
+  .mini .n{font-size:11.5px;color:var(--muted);margin-top:5px}
+
+  /* ── 날씨 ── */
+  .wxcard{padding:18px}
+  .wxcard .top{display:flex;align-items:flex-start;justify-content:space-between;padding:0}
+  .wxcard .place{font-size:12px;color:var(--muted);letter-spacing:.02em}
+  .wxcard .temp{display:flex;align-items:baseline;gap:8px;margin-top:8px}
+  .wxcard .temp b{font-size:44px;line-height:.95;font-weight:750;letter-spacing:-.04em}
+  .wxcard .temp span{font-size:13px;color:var(--ink-2)}
+  .wxcard .ico{font-size:38px;line-height:1}
+  .wxgrid{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    gap:8px;margin-top:16px;
+    padding-top:14px;border-top:1px solid var(--line);
+  }
+  .wxgrid div{text-align:center}
+  .wxgrid .kk{font-size:10.5px;color:var(--muted)}
+  .wxgrid .vv{font-size:12.5px;font-weight:650;margin-top:3px}
+  .air{display:flex;gap:8px;margin-top:12px}
+  .air span{
+    flex:1;text-align:center;font-size:11px;
+    padding:7px 4px;border-radius:11px;
+    background:var(--mint-soft);color:var(--mint);
+    font-weight:650;
+  }
+  .air span.b{background:var(--sun-soft);color:var(--sun)}
+
+  /* ── 항공권 ── */
+  .flight{padding:18px}
+  .route{display:flex;align-items:center;gap:10px;margin-top:2px}
+  .route .pt{font-size:15px;font-weight:700;letter-spacing:-.01em}
+  .route .ln{flex:1;height:1px;background:repeating-linear-gradient(90deg,var(--line) 0 4px,transparent 4px 8px)}
+  .route .pl{font-size:16px;color:var(--accent)}
+  .price{display:flex;align-items:end;justify-content:space-between;margin-top:12px}
+  .price .now b{font-size:27px;font-weight:750;letter-spacing:-.03em}
+  .price .now small{font-size:12px;color:var(--muted);margin-left:3px}
+  .price .alt{text-align:right;font-size:11.5px;color:var(--muted);line-height:1.5}
+  .price .alt b{display:block;font-size:14px;color:var(--ink-2);font-weight:700}
+  .fare{
+    margin-top:14px;padding-top:12px;border-top:1px solid var(--line);
+    display:grid;gap:6px;
+  }
+  .fare div{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-2)}
+  .fare div b{font-weight:650}
+  .fare div em{font-style:normal;color:var(--muted);font-size:11px}
+  .note{margin:10px 2px 0;font-size:11px;color:var(--muted);line-height:1.5}
+
+  /* ── 리워드 ── */
+  .rw{padding:18px}
+  .rw .head{display:flex;align-items:center;justify-content:space-between}
+  .rw .head .t{font-size:14px;font-weight:650}
+  .rw .nums{display:flex;gap:8px;margin-top:13px}
+  .rw .nums div{
+    flex:1;padding:12px 10px;border-radius:14px;
+    background:var(--card-2);border:1px solid var(--line);
+  }
+  .rw .nums .kk{font-size:10.5px;color:var(--muted)}
+  .rw .nums .vv{font-size:17px;font-weight:750;letter-spacing:-.02em;margin-top:3px}
+  .rw .nums .vv small{font-size:11px;font-weight:600;color:var(--muted);margin-left:1px}
+  .badge{
+    font-size:10.5px;font-weight:700;padding:4px 8px;border-radius:999px;
+    background:var(--sun-soft);color:var(--sun);
+  }
+  .badge.mint{background:var(--mint-soft);color:var(--mint)}
+
+  /* ── 링크 ── */
+  .links{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .links a{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:13px 15px;border-radius:16px;
+    background:var(--card);border:1px solid var(--line);
+    color:var(--ink);text-decoration:none;font-size:13px;font-weight:600;
+    box-shadow:var(--shadow);
+  }
+  .links a span.ar{color:var(--muted);font-size:15px}
+  .links a:active{transform:scale(.985)}
+
+  /* ── 메모 ── */
+  .memo{padding:16px}
+  .memo textarea{
+    width:100%;min-height:74px;resize:vertical;
+    border:0;background:transparent;color:var(--ink);
+    font-family:inherit;font-size:13.5px;line-height:1.6;
+    padding:0;outline:none;
+  }
+  .memo textarea::placeholder{color:var(--muted)}
+  .memo .sv{font-size:10.5px;color:var(--muted);text-align:right;margin-top:4px;height:14px}
+
+  footer{
+    margin:34px 2px 0;
+    padding-top:16px;
+    border-top:1px solid var(--line);
+    font-size:11px;color:var(--muted);
+    line-height:1.7;
+  }
+  footer b{color:var(--ink-2);font-weight:650}
+
+  .fade{animation:fade .5s ease both}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.fade{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="brand"><span class="dot"></span>PICKLE DAILY</div>
+    <div class="stamp" id="stamp">업데이트 11.29 16:15</div>
+  </div>
+
+  <div class="hello">
+    <h1 id="greet">하린님의 <em>하루</em></h1>
+    <p id="todayline">11월 29일 일요일 · 오늘의 챙길 일을 모았어요</p>
+  </div>
+
+  <div class="nowbar">
+    <span class="wx" id="nowIcon">☀️</span>
+    <span><b id="nowTemp">7°</b> <span id="nowCond">맑음</span></span>
+    <span class="sep"></span>
+    <span class="aq" id="nowAir">미세먼지 좋음 · 초미세먼지 보통</span>
+  </div>
+
+  <section class="fade" id="nextSection">
+    <div class="sec-head"><h2>가장 가까운 일정</h2><span id="nextAgo"></span></div>
+    <div class="next" id="nextCard"></div>
+  </section>
+
+  <section class="fade">
+    <div class="sec-head"><h2>D-DAY</h2><span>날짜는 실시간으로 계산돼요</span></div>
+    <div class="card list" id="ddayList"></div>
+  </section>
+
+  <section class="fade">
+    <div class="sec-head"><h2>이번 주 챙길 일</h2><span>눌러서 체크</span></div>
+    <div class="card todo" id="todoList"></div>
+  </section>
+
+  <section class="fade">
+    <div class="sec-head"><h2>오늘 날씨</h2><span id="wxStamp">구로구 · 16:15</span></div>
+    <div class="card wxcard">
+      <div class="top">
+        <div>
+          <div class="place" id="wxPlace">서울 구로구</div>
+          <div class="temp"><b id="wxTemp">7°</b><span id="wxCond">맑음 · 강수 0%</span></div>
+        </div>
+        <div class="ico" id="wxIcon">☀️</div>
+      </div>
+      <div class="wxgrid">
+        <div><div class="kk">최고</div><div class="vv" id="wxHigh">7°</div></div>
+        <div><div class="kk">최저</div><div class="vv" id="wxLow">-2°</div></div>
+        <div><div class="kk">습도</div><div class="vv" id="wxHum">48%</div></div>
+      </div>
+      <div class="air">
+        <span id="airPm10">미세먼지 좋음</span>
+        <span class="b" id="airPm25">초미세먼지 보통</span>
+      </div>
+    </div>
+    <p class="note" id="wxAttr"></p>
+  </section>
+
+  <section class="fade">
+    <div class="sec-head"><h2>김포 – 제주</h2><span id="flyDate">12.11 – 12.14 · 1인</span></div>
+    <div class="card flight">
+      <div class="route">
+        <span class="pt">김포</span>
+        <span class="ln"></span>
+        <span class="pl">✈</span>
+        <span class="ln"></span>
+        <span class="pt">제주</span>
+      </div>
+      <div class="price">
+        <div class="now"><b id="flyLow">88,400</b><small>원~</small></div>
+        <div class="alt">퇴근 후 + 저녁 복귀<b id="flyAlt">93,900원~</b></div>
+      </div>
+      <div class="fare">
+        <div><span>가는 편 <em>12.11 금</em></span><b id="flyGo">트리니티 17:20 · 47,500원</b></div>
+        <div><span>오는 편 <em>12.14 월</em></span><b id="flyBack">트리니티 08:45 · 40,900원</b></div>
+      </div>
+    </div>
+    <p class="note" id="flyNote">11.29 09:35 조회 기준 · 가격은 수시로 바뀌어요</p>
+  </section>
+
+  <section class="fade">
+    <div class="sec-head"><h2>체험단 · 포인트</h2><span>피클이 매일 챙겨요</span></div>
+    <div class="duo">
+      <div class="card rw">
+        <div class="head">
+          <div class="t">카카오 선물 체험단</div>
+        </div>
+        <div class="badge" style="margin-top:9px;display:inline-block">11/30 발표 3건</div>
+        <div class="nums" style="margin-top:11px">
+          <div><div class="kk">누적 응모</div><div class="vv">98<small>건</small></div></div>
+          <div><div class="kk">당첨</div><div class="vv">0<small>건</small></div></div>
+        </div>
+        <p class="note" style="margin:11px 0 0">PC는 막혀 있어서 폰으로 열어야 해요.</p>
+      </div>
+      <div class="card rw">
+        <div class="head">
+          <div class="t">네이버페이</div>
+        </div>
+        <div class="badge mint" style="margin-top:9px;display:inline-block">럭키볼 1개</div>
+        <div class="nums" style="margin-top:11px">
+          <div><div class="kk">포인트</div><div class="vv">15<small>원</small></div></div>
+          <div><div class="kk">머니</div><div class="vv">9,266<small>원</small></div></div>
+        </div>
+        <p class="note" style="margin:11px 0 0">11/29 출석·적립 반영</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="fade">
+    <div class="sec-head"><h2>바로 가기</h2><span>폰에서 열려요</span></div>
+    <div class="links">
+      <a href="https://gift.kakao.com/giftbox/trial-campaign" target="_blank" rel="noopener">카카오 체험단 <span class="ar">›</span></a>
+      <a href="https://pay.naver.com" target="_blank" rel="noopener">네이버페이 <span class="ar">›</span></a>
+      <a href="https://apply.lh.or.kr" target="_blank" rel="noopener">LH 청약플러스 <span class="ar">›</span></a>
+      <a href="https://www.i-sh.co.kr" target="_blank" rel="noopener">SH 인터넷청약 <span class="ar">›</span></a>
+    </div>
+  </section>
+
+  <section class="fade">
+    <div class="sec-head"><h2>오늘의 메모</h2><span id="memoSave" style="font-size:10.5px"></span></div>
+    <div class="card memo">
+      <textarea id="memo" placeholder="생각나는 거 아무거나 적어 두세요"></textarea>
+    </div>
+  </section>
+
+  <footer>
+    <b>피클이 매일 아침 10시 30분 브리핑에 맞춰 업데이트해요.</b><br>
+    <span id="footStamp">마지막 업데이트 2026.11.29 16:15</span> · 체크와 메모는 이 폰에만 저장돼요.
+  </footer>
+</div>
+
+<script>
+/* ============================================================
+   DATA — 매일 아침 이 블록만 바꾸면 대시보드 전체가 갱신됩니다.
+   ============================================================ */
+const DATA = {
+  updatedAt: "2026-11-29T16:15:00+09:00",
+  updatedLabel: "11.29 16:15",
+  fullLabel: "2026.11.29 16:15",
+
+  weather: {
+    place: "서울 구로구",
+    condition: "맑음",
+    icon: "☀️",
+    temp: 7,
+    high: 7,
+    low: -2,
+    rain: 0,
+    humidity: 48,
+    pm10: "좋음",
+    pm25: "보통",
+    observed: "16:15 기준"
+  },
+
+  // start: 기준 시각(카운트다운 대상), end: 범위 일정의 끝(없으면 null)
+  events: [
+    {
+      title: "김포 LH 매입임대 접수",
+      sub: "12.1 (화) – 12.3 (목) · 신혼·신생아 13세대",
+      start: "2026-12-01T09:00:00+09:00",
+      end: "2026-12-03T18:00:00+09:00",
+      startNote: "12.1 접수 시작",
+      tone: "mint",
+      nextNote: "LH 청약플러스에서 접수 · 2027년 3~5월 입주"
+    },
+    {
+      title: "마포구 공공임대 마감",
+      sub: "12.4 (금) 18:00 · 연남동 6세대",
+      start: "2026-12-04T18:00:00+09:00",
+      end: null,
+      startNote: "12.4 18:00 마감",
+      tone: "rose",
+      nextNote: "이메일 접수 후 전화 확인 필수"
+    },
+    {
+      title: "금천구 공공임대 마감",
+      sub: "12.7 (월) 18:00 · 도담도담 12세대",
+      start: "2026-12-07T18:00:00+09:00",
+      end: null,
+      startNote: "12.7 18:00 마감",
+      tone: "rose",
+      nextNote: "시흥1동 도담도담 희망"
+    },
+    {
+      title: "김포 – 제주 여행",
+      sub: "12.11 (금) – 12.14 (월) · 3박 4일",
+      start: "2026-12-11T17:20:00+09:00",
+      end: "2026-12-14T21:25:00+09:00",
+      startNote: "12.11 출발",
+      tone: "sun",
+      nextNote: "항공권 아직 미예매 · 최저가 88,400원"
+    },
+    {
+      title: "SH 장기안심주택 2차",
+      sub: "12.14 (월) 10:00 – 12.16 (수)",
+      start: "2026-12-14T10:00:00+09:00",
+      end: "2026-12-16T17:00:00+09:00",
+      startNote: "12.14 10:00 시작",
+      tone: "lav",
+      nextNote: "보증금 40~50% 무이자 지원 · 서류는 12.24까지 등기"
+    },
+    {
+      title: "퇴사 · 아티피셜컨설팅",
+      sub: "12.31 (목) · 실업급여 1월 신청",
+      start: "2026-12-31T18:00:00+09:00",
+      end: null,
+      startNote: "12.31 마지막 근무일",
+      tone: "accent",
+      nextNote: "1월에 실업급여 신청 · 4개월 수급 예정"
+    }
+  ],
+
+  todoGroups: [
+    {
+      name: "공공임대 서류",
+      items: [
+        { id: "doc-me", title: "하린님 본인 서류 4종", sub: "11/29 발급 완료", state: "done" },
+        { id: "doc-groom", title: "성훈님 서류 4종", sub: "등본·초본·가족관계·신분증 사본", state: "" },
+        { id: "doc-work", title: "재직증명서", sub: "금천 접수용 · 4대보험 가입내역서도 가능", state: "" },
+        { id: "doc-fix", title: "확정일자 계약서 사본", sub: "성훈님 주소지 주민센터에서 진행 중", state: "wait" },
+        { id: "doc-sign", title: "자필 서명 · 서류별 개별 스캔", sub: "마포는 금융정보 동의서 JPG 필수", state: "" }
+      ]
+    },
+    {
+      name: "이직 준비",
+      items: [
+        { id: "job-unicorn", title: "유어유니콘 신입 콘텐츠 마케터", sub: "상시모집 · 다음 주 초 지원 예정", state: "" },
+        { id: "job-thoen", title: "티오엔 상품기획", sub: "오늘 11/29 마감", state: "today" }
+      ]
+    },
+    {
+      name: "생신 선물",
+      items: [
+        { id: "gift-mom", title: "어머님 생신 선물 고르기", sub: "20~30만 원대 · 음식물처리기 vs 메디큐브 부스터 프로", state: "" }
+      ]
+    }
+  ],
+
+  flight: {
+    low: "88,400",
+    alt: "93,900원~",
+    go: "트리니티 17:20 · 47,500원",
+    back: "트리니티 08:45 · 40,900원",
+    note: "11.29 09:35 조회 기준 · 퇴근 후 조합은 19:05 제주항공 + 21:25 이스타"
+  }
+};
+/* ============================================================ */
+
+const MS = 86400000;
+const $ = (id) => document.getElementById(id);
+const pad = (n) => String(n).padStart(2, "0");
+const dayStart = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+
+function daysBetween(a, b) { // b → a (일 단위, 날짜 기준)
+  return Math.round((dayStart(a) - dayStart(b)) / MS);
+}
+
+function dday(ev) {
+  const now = new Date();
+  const start = new Date(ev.start);
+  const end = ev.end ? new Date(ev.end) : new Date(ev.start);
+
+  if (now > end) return { state: "done", badge: "종료", sort: 9e15 };
+
+  if (now >= start) {
+    const left = daysBetween(end, now);
+    if (left <= 0) return { state: "live", badge: "오늘 마감", sort: 0 };
+    return { state: "live", badge: "진행 중", left, sort: 0 };
+  }
+
+  const d = daysBetween(start, now);
+  if (d === 0) return { state: "today", badge: "오늘", sort: 0 };
+  return { state: "upcoming", badge: "D-" + d, sort: d };
+}
+
+/* ── D-day 렌더 ── */
+function renderEvents() {
+  const list = $("ddayList");
+  let html = "";
+  DATA.events.forEach((ev) => {
+    const info = dday(ev);
+    html += `
+      <div class="row ${ev.tone === "accent" ? "" : ev.tone} ${info.state === "done" ? "done" : ""} ${info.state === "live" ? "live" : ""}">
+        <div class="bar"></div>
+        <div class="txt">
+          <div class="t">${ev.title}</div>
+          <div class="s">${ev.sub}</div>
+        </div>
+        <div class="d">${info.badge}</div>
+      </div>`;
+  });
+  list.innerHTML = html;
+
+  // 가장 가까운 일정
+  const now = new Date();
+  const alive = DATA.events
+    .map((ev) => ({ ev, info: dday(ev) }))
+    .filter((x) => x.info.state !== "done")
+    .sort((a, b) => a.info.sort - b.info.sort);
+
+  const nextCard = $("nextCard");
+  if (!alive.length) {
+    nextCard.innerHTML = `<h3>지금은 예정된 일정이 없어요</h3><p class="meta">새 일정이 잡히면 여기에 보여드릴게요.</p>`;
+    return;
+  }
+  const top = alive[0];
+  const t = new Date(top.ev.start);
+  const dLabel = top.info.badge;
+  const dateTxt = `${t.getMonth() + 1}월 ${t.getDate()}일 (${"일월화수목금토"[t.getDay()]})`;
+  $("nextAgo").textContent = top.info.state === "live" ? "지금 진행 중" : dateTxt;
+
+  nextCard.innerHTML = `
+    <span class="tag">NEXT · ${top.info.state === "live" ? "지금 진행 중" : "다가오는 일정"}</span>
+    <div class="next-main">
+      <div class="big">
+        <b style="font-size:${dLabel.length > 3 ? "19px" : "31px"}">${dLabel}</b>
+        <small>${dateTxt}</small>
+      </div>
+      <div class="next-txt">
+        <h3>${top.ev.title}</h3>
+        <p class="meta">${top.ev.sub}</p>
+      </div>
+    </div>
+    <div class="foot"><i>·</i><span>${top.ev.nextNote || ""}</span></div>
+  `;
+}
+
+/* ── 투두 ── */
+function renderTodos() {
+  const box = $("todoList");
+  const saved = JSON.parse(localStorage.getItem("harin.todo") || "{}");
+  let html = "";
+  DATA.todoGroups.forEach((g) => {
+    html += `<div class="group">${g.name}</div>`;
+    g.items.forEach((it) => {
+      const done = saved[it.id] !== undefined ? saved[it.id] : it.state === "done";
+      const pill = it.state === "today" ? `<span class="pill today">오늘 마감</span>`
+        : it.state === "wait" ? `<span class="pill wait">진행 중</span>`
+        : done ? `<span class="pill done">완료</span>` : "";
+      html += `
+        <div class="task ${done ? "on" : ""}" data-id="${it.id}">
+          <span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.4 6.3 11.6 13 4.8"/></svg></span>
+          <span class="body">
+            <span class="tt">${it.title}</span>
+            <span class="ss">${it.sub}</span>
+          </span>
+          ${pill}
+        </div>`;
+    });
+  });
+  box.innerHTML = html;
+
+  box.querySelectorAll(".task").forEach((el) => {
+    el.addEventListener("click", () => {
+      const id = el.dataset.id;
+      const on = el.classList.toggle("on");
+      saved[id] = on;
+      localStorage.setItem("harin.todo", JSON.stringify(saved));
+      const pill = el.querySelector(".pill");
+      if (pill && pill.classList.contains("done")) pill.style.display = on ? "" : "none";
+    });
+  });
+}
+
+/* ── 날씨 ── */
+function renderWeather() {
+  const w = DATA.weather;
+  $("nowIcon").textContent = w.icon;
+  $("nowTemp").textContent = w.temp + "°";
+  $("nowCond").textContent = w.condition;
+  $("nowAir").textContent = `미세먼지 ${w.pm10} · 초미세먼지 ${w.pm25}`;
+
+  $("wxPlace").textContent = w.place;
+  $("wxTemp").textContent = w.temp + "°";
+  $("wxCond").textContent = `${w.condition} · 강수 ${w.rain}%`;
+  $("wxIcon").textContent = w.icon;
+  $("wxHigh").textContent = w.high + "°";
+  $("wxLow").textContent = w.low + "°";
+  $("wxHum").textContent = w.humidity + "%";
+  $("airPm10").textContent = "미세먼지 " + w.pm10;
+  $("airPm25").textContent = "초미세먼지 " + w.pm25;
+  $("wxStamp").textContent = w.place.replace("서울 ", "") + " · " + w.observed;
+  $("wxAttr").innerHTML = '<a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener" style="color:inherit">&#xF8FF; Weather</a> · AirKorea (한국환경공단)';
+}
+
+/* ── 항공권 ── */
+function renderFlight() {
+  const f = DATA.flight;
+  $("flyLow").textContent = f.low;
+  $("flyAlt").textContent = f.alt;
+  $("flyGo").textContent = f.go;
+  $("flyBack").textContent = f.back;
+  $("flyNote").textContent = f.note;
+}
+
+/* ── 헤더/메모 ── */
+function renderHeader() {
+  const now = new Date();
+  const days = ["일", "월", "화", "수", "목", "금", "토"];
+  $("todayline").textContent =
+    `${now.getMonth() + 1}월 ${now.getDate()}일 ${days[now.getDay()]}요일 · 오늘 챙길 일을 모았어요`;
+
+  const h = now.getHours();
+  const greet = h < 5 ? "늦은 밤이에요" : h < 11 ? "좋은 아침이에요" : h < 17 ? "좋은 오후예요" : h < 22 ? "좋은 저녁이에요" : "오늘도 수고했어요";
+  $("greet").innerHTML = `${greet}, 하린님`;
+
+  $("stamp").textContent = "업데이트 " + DATA.updatedLabel;
+  $("footStamp").textContent = "마지막 업데이트 " + DATA.fullLabel;
+}
+
+function initMemo() {
+  const memo = $("memo");
+  const saved = localStorage.getItem("harin.memo");
+  if (saved) memo.value = saved;
+  let t;
+  memo.addEventListener("input", () => {
+    clearTimeout(t);
+    $("memoSave").textContent = "저장 중…";
+    t = setTimeout(() => {
+      localStorage.setItem("harin.memo", memo.value);
+      $("memoSave").textContent = "저장됨";
+      setTimeout(() => ($("memoSave").textContent = ""), 1400);
+    }, 400);
+  });
+}
+
+renderHeader();
+renderEvents();
+renderTodos();
+renderWeather();
+renderFlight();
+initMemo();
+
+// 자정을 넘기면 자동으로 다시 계산
+setInterval(() => {
+  renderHeader();
+  renderEvents();
+}, 60000);
+</script>
+<noscript>
+  <p style="padding:16px;font-size:13px">D-Day 계산을 쓰려면 JavaScript를 켜 주세요. 일정은 위에 그대로 적혀 있어요.</p>
+</noscript>
+</body>
+</html>
