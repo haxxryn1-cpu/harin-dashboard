@@ -28,6 +28,23 @@ D-Day 숫자는 방문할 때마다 JS가 실시간으로 다시 계산하므로
 날짜만 맞으면 며칠이 지나도 자동으로 줄어듭니다. (`start` 이전이면 `D-n`,
 기간 중이면 `진행 중`/`오늘 마감`, 지나면 `종료`)
 
+## 매일 브리핑 후 갱신 절차
+
+1. `index.html`의 `DATA` 블록에서 아래를 갱신
+   - `updatedAt` / `updatedLabel` / `fullLabel` — 그날 브리핑 시각
+   - `weather` — 구로구 현재·최고·최저·강수·습도·미세먼지
+   - `events[]` — 지난 일정은 지우거나 `end`를 그대로 두면 자동으로 `종료` 표시
+   - `todoGroups[]` — 끝난 항목은 `state: "done"`, 새 항목 추가
+   - `flight` — 그날 조회한 최저가
+2. 아래를 실행 (Netlify가 자동으로 다시 배포)
+
+```bash
+cd dashboard
+git add -A && git commit -m "daily update: YYYY-MM-DD" && git push
+```
+
+3. 배포는 1~2분 뒤 반영되고, 폰 홈 화면 앱은 새로 열 때 최신 화면을 받습니다.
+
 ## 개인정보
 
 이 파일에는 **주민등록번호, 상세 주소, 전화번호, 계좌·카드번호를 넣지 않습니다.**
