@@ -327,14 +327,15 @@
   .rw{padding:18px}
   .rw .head{display:flex;align-items:center;justify-content:space-between}
   .rw .head .t{font-size:14px;font-weight:650}
-  .rw .nums{display:flex;gap:8px;margin-top:13px}
+  .rw .nums{margin-top:12px;border-top:1px solid var(--line)}
   .rw .nums div{
-    flex:1;padding:12px 10px;border-radius:14px;
-    background:var(--card-2);border:1px solid var(--line);
+    display:flex;align-items:baseline;justify-content:space-between;gap:6px;
+    padding:8px 0;border-bottom:1px solid var(--line);
   }
-  .rw .nums .kk{font-size:10.5px;color:var(--muted)}
-  .rw .nums .vv{font-size:17px;font-weight:750;letter-spacing:-.02em;margin-top:3px}
-  .rw .nums .vv small{font-size:11px;font-weight:600;color:var(--muted);margin-left:1px}
+  .rw .nums div:last-child{border-bottom:0;padding-bottom:0}
+  .rw .nums .kk{font-size:11.5px;color:var(--muted);white-space:nowrap}
+  .rw .nums .vv{font-size:15px;font-weight:750;letter-spacing:-.02em;margin:0;white-space:nowrap}
+  .rw .nums .vv small{font-size:10.5px;font-weight:600;color:var(--muted);margin-left:1px}
   .badge{
     font-size:10.5px;font-weight:700;padding:4px 8px;border-radius:999px;
     background:var(--sun-soft);color:var(--sun);
@@ -649,8 +650,8 @@ function dday(ev) {
   }
 
   const d = daysBetween(start, now);
-  if (d === 0) return { state: "today", badge: "오늘", sort: 0 };
-  return { state: "upcoming", badge: "D-" + d, sort: d };
+  if (d === 0) return { state: "today", badge: "오늘", days: 0, sort: 0 };
+  return { state: "upcoming", badge: "D-" + d, days: d, sort: d };
 }
 
 /* ── D-day 렌더 ── */
@@ -687,7 +688,9 @@ function renderEvents() {
   const t = new Date(top.ev.start);
   const dLabel = top.info.badge;
   const dateTxt = `${t.getMonth() + 1}월 ${t.getDate()}일 (${"일월화수목금토"[t.getDay()]})`;
-  $("nextAgo").textContent = top.info.state === "live" ? "지금 진행 중" : dateTxt;
+  $("nextAgo").textContent = top.info.state === "live"
+    ? "지금 진행 중"
+    : top.info.days === 0 ? "오늘이에요" : `${top.info.days}일 남았어요`;
 
   nextCard.innerHTML = `
     <span class="tag">NEXT · ${top.info.state === "live" ? "지금 진행 중" : "다가오는 일정"}</span>
