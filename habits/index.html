@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🌱 100가지 리스트 · 자존감·자기계발 체크리스트</title>
+<meta name="description" content="자존감과 자기계발을 위한 100가지 작은 실천. 체크한 내용은 이 기기의 브라우저에 자동 저장됩니다.">
+<meta name="theme-color" content="#F6F4EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141815" media="(prefers-color-scheme: dark)">
+
+<!-- 아이폰 사파리 '홈 화면에 추가' → 앱처럼 열기 -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="100가지 리스트">
+
+<!-- 폰트: Pretendard(본문) + Jua(제목) + JetBrains Mono(숫자) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=JetBrains+Mono:wght@400;700&display=swap">
+
+<!-- 아이콘 -->
+<link rel="icon" type="image/png" href="../icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../icon-180.png">
+<link rel="apple-touch-icon" sizes="192x192" href="../icon-192.png">
+<link rel="manifest" href="manifest.json">
+
+<style>
+  :root {
+    --bg: #F6F4EE;
+    --surface: #FFFDF8;
+    --surface-2: #EFECE3;
+    --ink: #1F2621;
+    --ink-2: #5E665F;
+    --line: #E2DDD0;
+    --accent: #2E6F4E;
+    --accent-soft: #E1EFE6;
+    --accent-ink: #1B4932;
+    --gold: #C88A2B;
+    --danger: #B84239;
+    --shadow: 0 2px 10px rgba(25, 35, 28, 0.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141815;
+      --surface: #1D231F;
+      --surface-2: #262E29;
+      --ink: #EFF2EE;
+      --ink-2: #9BA59D;
+      --line: #2F3832;
+      --accent: #68B88C;
+      --accent-soft: #1F3529;
+      --accent-ink: #BBE7CE;
+      --gold: #E3A94B;
+      --danger: #E07067;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: calc(16px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));
+  }
+
+  /* Header Card */
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 18px 18px 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .hero h1 {
+    margin: 0;
+    font-family: "Jua", "Pretendard Variable", "Pretendard", sans-serif;
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+  .hero-sub {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .counter-pill {
+    flex-shrink: 0;
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .progress-track {
+    margin-top: 14px;
+    height: 9px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+    align-items: center;
+  }
+  .btn-sm {
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 7px 11px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .btn-sm.primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .btn-sm.danger {
+    color: var(--danger);
+  }
+  .spotlight {
+    margin-top: 12px;
+    padding: 11px 13px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    font-size: 13.5px;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .spotlight.show { display: flex; }
+
+  /* Controls */
+  .controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+    min-width: 0;
+  }
+  .search-row {
+    display: flex;
+    gap: 8px;
+  }
+  .search-input {
+    flex: 1;
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 13px;
+    font-size: 16px;
+    color: var(--ink);
+    font-family: inherit;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--accent); }
+  .toggle-undone {
+    flex-shrink: 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 0 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-2);
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .toggle-undone.active {
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    border-color: var(--accent);
+  }
+  .tabs {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex-shrink: 0;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-2);
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .tab.active {
+    background: var(--ink);
+    color: var(--surface);
+    border-color: var(--ink);
+  }
+
+  /* List */
+  .section {
+    margin-bottom: 18px;
+  }
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin: 0 4px 8px;
+  }
+  .section-title {
+    font-family: "Jua", "Pretendard Variable", "Pretendard", sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+  }
+  .section-count {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  @media (min-width: 680px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+  }
+  .item {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 13px;
+    cursor: pointer;
+    transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+    text-align: left;
+    width: 100%;
+    font-family: inherit;
+    color: inherit;
+  }
+  .item:active { transform: scale(0.985); }
+  .item.done {
+    background: var(--accent-soft);
+    border-color: transparent;
+  }
+  .check {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    margin-top: 1px;
+    border-radius: 7px;
+    border: 1.8px solid var(--line);
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+  }
+  .item.done .check {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .check svg {
+    width: 13px;
+    height: 13px;
+    stroke: #fff;
+    stroke-width: 3;
+    fill: none;
+    opacity: 0;
+    transform: scale(0.6);
+    transition: all 0.15s ease;
+  }
+  .item.done .check svg {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .num {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 11.5px;
+    color: var(--ink-2);
+    margin-right: 4px;
+  }
+  .label {
+    font-size: 14px;
+    line-height: 1.45;
+    word-break: keep-all;
+  }
+  .item.done .label {
+    color: var(--accent-ink);
+    text-decoration: line-through;
+    text-decoration-thickness: 1.4px;
+  }
+  .empty {
+    text-align: center;
+    padding: 36px 16px;
+    color: var(--ink-2);
+    font-size: 14px;
+  }
+  .reset-confirm {
+    display: none;
+    gap: 6px;
+    align-items: center;
+  }
+  .reset-confirm.show { display: inline-flex; }
+  .foot {
+    margin-top: 6px;
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--ink-2);
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div class="hero-top">
+      <div>
+        <h1>🌱 자존감·자기계발 100가지</h1>
+        <p class="hero-sub">매일의 작은 스몰 스텝 체크리스트</p>
+      </div>
+      <div class="counter-pill" id="totalPill">0 / 100</div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="hero-actions">
+      <button type="button" class="btn-sm primary" id="pickBtn">🎲 오늘 하나 뽑기</button>
+      <button type="button" class="btn-sm danger" id="resetAskBtn">초기화</button>
+      <span class="reset-confirm" id="resetConfirm">
+        <button type="button" class="btn-sm danger" id="resetDoBtn">전부 비우기 확인</button>
+        <button type="button" class="btn-sm" id="resetCancelBtn">취소</button>
+      </span>
+    </div>
+    <div class="spotlight" id="spotlight">
+      <span id="spotlightText"></span>
+      <button type="button" class="btn-sm primary" id="spotlightCheckBtn">체크</button>
+    </div>
+  </section>
+
+  <section class="controls">
+    <div class="search-row">
+      <input type="search" class="search-input" id="searchInput" placeholder="키워드 검색 (예: 스케일링, 수면, 독서)">
+      <button type="button" class="toggle-undone" id="undoneBtn">미완료만</button>
+    </div>
+    <div class="tabs" id="tabs"></div>
+  </section>
+
+  <main id="listRoot"></main>
+
+  <p class="foot">체크한 내용은 이 기기의 브라우저에 자동 저장됩니다.<br>사파리 공유 버튼 → ‘홈 화면에 추가’로 앱처럼 쓸 수 있어요.</p>
+</div>
+
+<script>
+const CATEGORIES = [
+  { id: "all", name: "전체" },
+  { id: "body", name: "💪 건강·신체", range: [1, 20] },
+  { id: "clean", name: "✨ 외모·청결", range: [21, 40] },
+  { id: "mind", name: "🧠 마인드셋", range: [41, 60] },
+  { id: "social", name: "🤝 인간관계", range: [61, 80] },
+  { id: "growth", name: "📚 자기계발", range: [81, 100] }
+];
+
+const ITEMS = [
+  "기상 시간 오전을 넘기지 않기",
+  "기상 직후 이불 정리 및 환기하기",
+  "기상 후 입안 헹구고 물 1L 이상 마시기",
+  "기상 직후 약국 혀 클리너로 혀 닦기",
+  "하루 30분 아침 스트레칭 및 명상하기",
+  "주 5회 이상 꾸준히 운동하기 (근력, 요가, 필라테스, 등산 등)",
+  "매 끼니 거르지 않고 골고루 소식하기",
+  "흉곽 호흡 또는 복식 호흡 습관화하기",
+  "구부정하게 앉지 않고 바른 자세 유지하기",
+  "턱 괴기, 다리 꼬기, 짝다리 짚지 않기",
+  "하루에 한 번은 반드시 햇빛 쬐기",
+  "50분 집중 후 10분간 휴식하며 눈 운동하기",
+  "충분한 수면 취하기 (밤에 자고 아침에 일어나기)",
+  "영양제 섭취하기 (종합 비타민, 오메가3, 유산균 등)",
+  "술, 담배, 카페인 섭취 줄이거나 끊기",
+  "몸에 이상 증상이 생기면 미루지 말고 병원 가기",
+  "계단 이용하기 및 가까운 거리는 걷기",
+  "주기적으로 맨몸 바디체크 하기",
+  "하품할 때 입 크게 벌리지 않기 (턱관절 보호)",
+  "자극적인 야식 및 인스턴트 음식 피하기",
+  "외출 후 귀가하면 즉시 씻기 (저녁 샤워 권장)",
+  "약산성 클렌징폼으로 세안하고 얼굴 만지지 않기",
+  "세안 및 샤워 후 즉시 보습제와 아이크림 바르기",
+  "주 2회 마스크팩 및 피부결 정리하기",
+  "매일 선크림과 립밤 바르기",
+  "샴푸 시 두피 마사지하고 머리카락은 찬바람으로 말리기",
+  "헤어팩과 트리트먼트로 머릿결 관리하기",
+  "손톱과 발톱 깔끔하게 정리하기",
+  "목, 발뒤꿈치, 복숭아뼈 등 세심한 부분 청결 신경 쓰기",
+  "눈썹, 코털, 다리털 등 불필요한 털 정리하기",
+  "치과 정기 검진 및 스케일링 받기",
+  "외식 후 양치하거나 휴대용 가그린 사용하기",
+  "괄사나 마사지볼로 얼굴 및 림프 마사지하기",
+  "안 입는 옷이나 유행 지난 옷 과감히 정리하기",
+  "나에게 어울리는 패션 스타일 공부하고 도전하기",
+  "외출 전 거울 보며 복장 최종 점검하기",
+  "침구류 자주 세탁하여 청결 유지하기",
+  "물건 사용 후 항상 제자리에 두기",
+  "자주 사용하는 물건(휴대폰 등) 소독하기",
+  "방바닥에 머리카락이나 먼지 보이면 바로 치우기",
+  "남과 비교하지 말고 어제의 나보다 성장하기",
+  "나 자신에게 긍정적인 확언 해주기",
+  "거울 속 내 모습 보고 환하게 미소 짓기",
+  "과거의 실수나 후회에 연연하지 않기",
+  "부정적인 말 입 밖으로 꺼내지 않기",
+  "남의 시선이나 비판에 너무 크게 흔들리지 않기",
+  "자기합리화 대신 나의 부족함 인정하고 개선하기",
+  "스스로 결정하고 그 결과에 책임지는 연습하기",
+  "작은 성공(스몰 스텝)을 통해 자신감 쌓기",
+  "'그럴 수도 있지'라는 유연한 사고방식 갖기",
+  "감정에 치우치지 않고 객관적으로 상황 바라보기",
+  "무기력할 때일수록 몸을 움직여 실행력 높이기",
+  "나 자신을 낮추는 비굴한 화법 사용하지 않기",
+  "실패를 두려워하지 않고 새로운 것에 도전하기",
+  "가끔은 아무 생각 없이 '멍 때리기'로 뇌 휴식 주기",
+  "내 인생의 롤모델 설정하고 동기부여 받기",
+  "사장 마인드로 주도적으로 일하기",
+  "불안할 때는 신나는 음악이나 애니메이션 보기",
+  "나 혼자만의 시간(혼밥, 혼영 등) 즐겨보기",
+  "매사에 적극적이고 당당한 자세 유지하기",
+  "먼저 다가가 웃으며 인사하기",
+  "대화할 때 상대방의 눈 마주치기",
+  "상대방의 말을 끊지 않고 끝까지 경청하기",
+  "타인의 단점보다 장점을 먼저 보고 칭찬하기",
+  "시간 약속은 반드시 지키기",
+  "가족과 친구에게 먼저 안부 전하기",
+  "서운함은 감정 섞지 말고 차분하게 대화로 풀기",
+  "함부로 남을 판단하거나 험담하지 않기",
+  "고마운 마음은 즉시 표현하고 감사하기",
+  "역지사지의 마음으로 타인 배려하기",
+  "나에게 부정적인 영향을 주는 인맥 정리하기",
+  "떠나는 사람에게 미련 갖거나 붙잡지 않기",
+  "식당이나 공공장소에서 종업원에게 예의 지키기",
+  "모임이나 프로젝트를 직접 주도해 보기",
+  "올바른 맞춤법과 예쁜 언어 사용하기",
+  "질문하는 것을 두려워하지 말고 조언 구하기",
+  "타인의 사생활을 캐묻지 않기",
+  "도움을 줄 때는 상대의 동의를 먼저 구하기",
+  "목소리는 또박또박하고 자신감 있게 내기",
+  "인연이 닿은 사람의 이름과 특징 기억해두기",
+  "매일 짧게라도 감사 일기나 메모 쓰기",
+  "독서 습관 들이기 (경제, 시사, 인문 등)",
+  "경제 신문 읽고 주요 용어 공부하기",
+  "가계부 작성하며 불필요한 지출 줄이기",
+  "재테크와 투자 공부 꾸준히 하기",
+  "종이에 펜으로 직접 글씨 쓰는 연습하기",
+  "영화나 책을 본 후 나만의 감상평 남기기",
+  "자투리 시간 활용해 단어 외우거나 정보 습득하기",
+  "직무 관련 자격증이나 새로운 기술 터득하기",
+  "게임 대신 생산적인 취미(수공예, 악기 등) 갖기",
+  "스마트폰 사용 시간 줄이고 디지털 디톡스 하기",
+  "걸어 다니면서 스마트폰 보지 않기",
+  "가끔은 클래식 음악 들으며 심신 안정시키기",
+  "박물관, 전시회 견학하며 문화적 소양 쌓기",
+  "모르는 한자나 고사성어 공부하기",
+  "부모님 및 소중한 사람과 사진/영상 많이 남기기",
+  "내가 자주 가는 장소의 주변 환경에 관심 갖기",
+  "다이어리에 일간/월간 계획 세우고 실천하기",
+  "온라인상의 정보 맹신하지 않고 비판적으로 수용하기",
+  "오늘 할 일을 내일로 미루지 않기"
+];
+
+const KEY_PREFIX = "habit100_";
+const saved = {
+  get(k, fallback) {
+    try { const v = localStorage.getItem(KEY_PREFIX + k); return v === null ? fallback : v; }
+    catch (e) { return fallback; }
+  },
+  set(k, v) {
+    try { localStorage.setItem(KEY_PREFIX + k, v); } catch (e) {}
+  },
+  del(k) {
+    try { localStorage.removeItem(KEY_PREFIX + k); } catch (e) {}
+  }
+};
+
+let activeCat = saved.get("cat", "all");
+let onlyUndone = saved.get("undone", "0") === "1";
+let query = "";
+let pickedNum = null;
+
+function isDone(num) {
+  return saved.get("done_" + num, "0") === "1";
+}
+function toggleDone(num) {
+  if (isDone(num)) saved.del("done_" + num);
+  else saved.set("done_" + num, "1");
+  render();
+}
+
+function renderTabs() {
+  const root = document.getElementById("tabs");
+  root.innerHTML = "";
+  for (const c of CATEGORIES) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "tab" + (activeCat === c.id ? " active" : "");
+    btn.textContent = c.name;
+    btn.onclick = () => {
+      activeCat = c.id;
+      saved.set("cat", activeCat);
+      render();
+    };
+    root.appendChild(btn);
+  }
+}
+
+function render() {
+  let doneCount = 0;
+  for (let i = 1; i <= 100; i++) if (isDone(i)) doneCount++;
+  document.getElementById("totalPill").textContent = doneCount + " / 100";
+  document.getElementById("progressFill").style.width = doneCount + "%";
+
+  const undoneBtn = document.getElementById("undoneBtn");
+  undoneBtn.classList.toggle("active", onlyUndone);
+
+  renderTabs();
+
+  const root = document.getElementById("listRoot");
+  root.innerHTML = "";
+  const q = query.trim().toLowerCase();
+
+  const catsToShow = activeCat === "all"
+    ? CATEGORIES.slice(1)
+    : CATEGORIES.filter(c => c.id === activeCat);
+
+  let totalShown = 0;
+  for (const cat of catsToShow) {
+    const [start, end] = cat.range;
+    const filtered = [];
+    let catDone = 0;
+    for (let n = start; n <= end; n++) {
+      const done = isDone(n);
+      if (done) catDone++;
+      if (onlyUndone && done) continue;
+      const text = ITEMS[n - 1];
+      if (q && !text.toLowerCase().includes(q) && !String(n).includes(q)) continue;
+      filtered.push({ n, text, done });
+    }
+    if (filtered.length === 0) continue;
+    totalShown += filtered.length;
+
+    const sec = document.createElement("section");
+    sec.className = "section";
+
+    const head = document.createElement("div");
+    head.className = "section-head";
+    head.innerHTML = `<div class="section-title">${cat.name}</div><div class="section-count">${catDone} / ${end - start + 1}</div>`;
+    sec.appendChild(head);
+
+    const grid = document.createElement("div");
+    grid.className = "grid";
+    for (const row of filtered) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "item" + (row.done ? " done" : "");
+      btn.setAttribute("aria-pressed", row.done ? "true" : "false");
+      btn.onclick = () => toggleDone(row.n);
+      btn.innerHTML = `<span class="check"><svg viewBox="0 0 16 16"><polyline points="3 8.5 6.5 12 13 4.5"/></svg></span><span class="label"><span class="num">${row.n}.</span>${row.text}</span>`;
+      grid.appendChild(btn);
+    }
+    sec.appendChild(grid);
+    root.appendChild(sec);
+  }
+
+  if (totalShown === 0) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = onlyUndone && !q ? "모든 항목을 완료했어요! 🎉" : "조건에 맞는 항목이 없어요.";
+    root.appendChild(empty);
+  }
+}
+
+document.getElementById("searchInput").addEventListener("input", e => {
+  query = e.target.value;
+  render();
+});
+
+document.getElementById("undoneBtn").addEventListener("click", () => {
+  onlyUndone = !onlyUndone;
+  saved.set("undone", onlyUndone ? "1" : "0");
+  render();
+});
+
+document.getElementById("pickBtn").addEventListener("click", () => {
+  const pool = [];
+  for (let i = 1; i <= 100; i++) if (!isDone(i)) pool.push(i);
+  const box = document.getElementById("spotlight");
+  const txt = document.getElementById("spotlightText");
+  const chk = document.getElementById("spotlightCheckBtn");
+  if (pool.length === 0) {
+    txt.textContent = "100가지를 모두 완료했어요! 대단해요 🎉";
+    chk.style.display = "none";
+    box.classList.add("show");
+    return;
+  }
+  pickedNum = pool[Math.floor(Math.random() * pool.length)];
+  txt.textContent = `오늘의 추천 #${pickedNum}: ${ITEMS[pickedNum - 1]}`;
+  chk.style.display = "inline-flex";
+  box.classList.add("show");
+});
+
+document.getElementById("spotlightCheckBtn").addEventListener("click", () => {
+  if (pickedNum != null) {
+    saved.set("done_" + pickedNum, "1");
+    document.getElementById("spotlight").classList.remove("show");
+    pickedNum = null;
+    render();
+  }
+});
+
+document.getElementById("resetAskBtn").addEventListener("click", () => {
+  document.getElementById("resetConfirm").classList.add("show");
+});
+document.getElementById("resetCancelBtn").addEventListener("click", () => {
+  document.getElementById("resetConfirm").classList.remove("show");
+});
+document.getElementById("resetDoBtn").addEventListener("click", () => {
+  for (let i = 1; i <= 100; i++) saved.del("done_" + i);
+  document.getElementById("resetConfirm").classList.remove("show");
+  document.getElementById("spotlight").classList.remove("show");
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
