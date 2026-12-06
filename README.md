@@ -63,3 +63,22 @@ git add -A && git commit -m "daily update: YYYY-MM-DD" && git push
 1. 사파리에서 Netlify 주소 열기
 2. 하단 공유 버튼 → `홈 화면에 추가`
 3. 홈 화면 아이콘으로 열면 주소창 없이 앱처럼 뜹니다.
+
+## 100가지 리스트 (`/habits/`)
+
+자존감·자기계발 100가지 체크리스트를 사파리에서 쓰는 공개 페이지입니다. 체크 상태는 방문한 브라우저(`localStorage`)에 저장됩니다.
+
+- 주소: https://haxxryn1-cpu.github.io/harin-dashboard/habits/
+- 파일: `habits/index.html`, `habits/manifest.json`
+
+### GitHub Pages 배포 방식 (중요)
+
+이 저장소의 GitHub Pages는 **`gh-pages` 브랜치 루트**를 소스로 쓰고 있습니다. (2026-12-06 현재 API 권한상 소스를 `main`으로 바꿀 수 없어 `gh-pages` 브랜치를 푸시해 Pages가 생성되었습니다.)
+
+따라서 `main`만 고치면 사이트에는 반영되지 않습니다. 배포하려면 두 브랜치를 함께 밀어 주세요.
+
+```bash
+git push origin main && git push origin main:gh-pages
+```
+
+Settings → Pages에서 소스를 `main` / `/ (root)`로 바꾸면 `gh-pages` 동기화는 필요 없어집니다.
