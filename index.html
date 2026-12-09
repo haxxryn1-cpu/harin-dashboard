@@ -516,22 +516,22 @@
    DATA — 매일 아침 이 블록만 바꾸면 대시보드 전체가 갱신됩니다.
    ============================================================ */
 const DATA = {
-  updatedAt: "2026-12-09T13:55:00+09:00",
-  updatedLabel: "12.09 13:55",
-  fullLabel: "2026.12.09 13:55",
+  updatedAt: "2026-12-09T15:05:00+09:00",
+  updatedLabel: "12.09 15:05",
+  fullLabel: "2026.12.09 15:05",
 
   weather: {
     place: "서울 구로구",
-    condition: "맑음",
-    icon: "☀️",
+    condition: "흐림",
+    icon: "☁️",
     temp: 7,
     high: 7,
-    low: -2,
-    rain: 0,
-    humidity: 48,
+    low: 5,
+    rain: 90,
+    humidity: 75,
     pm10: "좋음",
-    pm25: "보통",
-    observed: "16:15 기준"
+    pm25: "좋음",
+    observed: "15:04 기준"
   },
 
   // start: 기준 시각(카운트다운 대상), end: 범위 일정의 끝(없으면 null)
@@ -595,6 +595,10 @@ const DATA = {
         { id: "evt-police-hr", title: "경찰청 인권주간 슬로건 (보류)", sub: "12/11 마감 · 문상 1만원 50명 · 이미지 파일 제출 필수", state: "wait" },
         { id: "evt-honam-semicon", title: "호남권 반도체 산단 브랜드 명칭 공모", sub: "12/11 마감 · 대상 100만원 · '실리콘호남' 서명 신청서 이메일 접수 완료 · 발표 12/18", state: "done" },
         { id: "evt-ktplaza", title: "KT플라자 리뉴얼 퀴즈", sub: "12/22 마감 · 올리브영 1만원 100명 · 카톡 채널 인증 후 응모 완료 · 발표 12/29", state: "done" },
+        { id: "evt-iiac-csr", title: "인천국제공항공사 2027 사회공헌 설문", sub: "12/9 24:00 마감 · 기프티콘 1만원 300명 · 네이버폼 응모 완료", state: "done" },
+        { id: "evt-fire-sns", title: "소방청 공식 SNS 만족도 조사", sub: "12/13 마감 · 590명 · 응모 완료 · 기프티콘 12/21 발송", state: "done" },
+        { id: "evt-region-nculture", title: "2026 지역N문화 만족도 조사", sub: "12/16 마감 · 110명 · 응모 완료 · 발표 12/18", state: "done" },
+        { id: "evt-goesan-vote", title: "괴산군 최고의 콘텐츠 투표", sub: "12/14 23:30 마감 · 5,000원 100명 · 응모 완료", state: "done" },
       ]
     },
     {
@@ -616,7 +620,7 @@ const DATA = {
     {
       name: "결혼 준비 · 서울스냅 & 발리",
       items: [
-        { id: "wed-snap", title: "서울스냅 당첨 · 당일 헤메 알아보기", sub: "스튜디오·동행 헤변(4h) 예약 & 부케 보증금 입금 완료 · 당일 헤메 미정", state: "wait" },
+        { id: "wed-snap", title: "서울스냅 당첨 · 당일 헤메 알아보기", sub: "마포 2인 20만원 이하 4곳 추천 (모즈 16만·바이블리 16.5만 등) · 선택 대기", state: "wait" },
         { id: "wed-bali", title: "발리 신혼여행 이벤트 확정 대기", sub: "12/10 확정 발표 · 희망 2027.11.03~04 출발 / 11.08~09 귀국", state: "wait" }
       ]
     },
