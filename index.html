@@ -478,12 +478,12 @@
         <div class="head">
           <div class="t">네이버페이</div>
         </div>
-        <div class="badge mint" style="margin-top:9px;display:inline-block">럭키볼 1개</div>
+        <div class="badge mint" style="margin-top:9px;display:inline-block">럭키볼 1개 · 12/11 11:59까지</div>
         <div class="nums" style="margin-top:11px">
-          <div><div class="kk">포인트</div><div class="vv">15<small>원</small></div></div>
-          <div><div class="kk">머니</div><div class="vv">9,266<small>원</small></div></div>
+          <div><div class="kk">포인트</div><div class="vv">373<small>원</small></div></div>
+          <div><div class="kk">머니</div><div class="vv">393<small>원</small></div></div>
         </div>
-        <p class="note" style="margin:11px 0 0">11/29 출석·적립 반영</p>
+        <p class="note" style="margin:11px 0 0">12/10 12:05 적립(+242원) 반영 · 럭키볼은 Npay 앱에서</p>
       </div>
     </div>
   </section>
@@ -516,22 +516,22 @@
    DATA — 매일 아침 이 블록만 바꾸면 대시보드 전체가 갱신됩니다.
    ============================================================ */
 const DATA = {
-  updatedAt: "2026-12-10T10:37:00+09:00",
-  updatedLabel: "12.10 10:37",
-  fullLabel: "2026.12.10 10:37",
+  updatedAt: "2026-12-10T15:10:00+09:00",
+  updatedLabel: "12.10 15:10",
+  fullLabel: "2026.12.10 15:10",
 
   weather: {
     place: "서울 구로구",
-    condition: "비",
+    condition: "이슬비",
     icon: "🌧️",
-    temp: 4,
-    high: 6,
+    temp: 5,
+    high: 5,
     low: 3,
-    rain: 100,
-    humidity: 90,
+    rain: 58,
+    humidity: 86,
     pm10: "좋음",
     pm25: "좋음",
-    observed: "10:34 기준"
+    observed: "15:05 기준 · 체감 3°"
   },
 
   // start: 기준 시각(카운트다운 대상), end: 범위 일정의 끝(없으면 null)
@@ -552,7 +552,7 @@ const DATA = {
       end: "2026-12-14T14:45:00+09:00",
       startNote: "12.11 출발",
       tone: "sun",
-      nextNote: "가는 편 TW715 (13:45, 발권 완료) · 오는 편 ZE212 (13:30)"
+      nextNote: "TW715 13:45 온라인 체크인 완료(2명) · 모바일 탑승권 저장 / 오는 편 ZE212 13:30"
     },
     {
       title: "제주 드레스 피팅 (러브지 · 캄포데)",
@@ -589,6 +589,15 @@ const DATA = {
       startNote: "12.31 마지막 근무일",
       tone: "accent",
       nextNote: "1월에 실업급여 신청 · 4개월 수급 예정"
+    },
+    {
+      title: "발리 신혼여행 (유데트립)",
+      sub: "2027.11.03 출발 · 에어텔 공동구매 당첨 확정",
+      start: "2027-11-03T09:00:00+09:00",
+      end: null,
+      startNote: "2027.11.03 출발",
+      tone: "rose",
+      nextNote: "확정 동의 회신 · 톡방·카페 후기 업로드 필수 / 바우처는 출발 30일 전"
     }
   ],
 
@@ -596,6 +605,12 @@ const DATA = {
     {
       name: "공공기관 이벤트·공모전 (12월)",
       items: [
+        { id: "evt-kisdi-ethics", title: "KISDI 인공지능 윤리 퀴즈", sub: "올리브영 1만원 당첨 · 12/10 쿠폰 사용 완료", state: "done" },
+        { id: "evt-tax-tribunal", title: "조세심판원 우수심판례 대국민 투표", sub: "12/17 마감 · 50만/5만/1만 총 111명 · 응모 완료(12/10 오후)", state: "done" },
+        { id: "evt-kofice", title: "KOFICE 홈페이지 이용자 만족도 조사", sub: "12/18 마감 · 배민 1만원 10명 · 응모 완료(12/10 오후)", state: "done" },
+        { id: "evt-yangpyeong-survey", title: "양평군 군정홍보 선호도·실태 조사", sub: "12/18 23:30 마감 · 편의점 1만원 200명 · 발표 12/23 · 응모 완료(12/10 오후)", state: "done" },
+        { id: "evt-changwon-webzine", title: "창원문화재단 웹진 오픈북 퀴즈", sub: "12/15 17:00 마감 · 커피 5명 · 응모 완료(12/10 오후)", state: "done" },
+        { id: "evt-gwangju-metro", title: "광주교통공사 홍보 이미지 만족도 조사", sub: "12/13 마감 · 음료 5천원 100명 · 발표 12/18 · 응모 완료(12/10 오후)", state: "done" },
         { id: "evt-acrc-survey", title: "국민권익위 대표 홈페이지 만족도 조사", sub: "12/17 마감 · 모바일 상품권 5천원 50명 · 응모 완료(12/10 오전)", state: "done" },
         { id: "evt-jeju-nolda", title: "제주인놀다 이용자 만족도 조사", sub: "12/23 마감 · CU 5천원 선착순 400명 · 응모 완료(12/10 오전)", state: "done" },
         { id: "evt-mpm-recommend", title: "인사혁신처 우리가 쓰는 국민추천제 첫 문장 공모", sub: "12/31 마감 · 최우수 10만원·커피 1만원 165명 · 네이버폼 응모 완료", state: "done" },
@@ -633,7 +648,7 @@ const DATA = {
       name: "결혼 준비 · 서울스냅 & 발리",
       items: [
         { id: "wed-snap", title: "서울스냅 당첨 · 당일 헤메 알아보기", sub: "마포 2인 20만원 이하 4곳 추천 (모즈 16만·바이블리 16.5만 등) · 선택 대기", state: "wait" },
-        { id: "wed-bali", title: "발리 신혼여행 이벤트 확정 대기", sub: "12/10 발표일 · 아직 결과 소식 없음 · 희망 2027.11.03~04 출발 / 11.08~09 귀국", state: "wait" }
+        { id: "wed-bali", title: "발리 신혼여행 (유데트립) 당첨 확정", sub: "2027.11.03 출발 · 최종 확정 동의 회신 + 공식 톡방·카페 후기 업로드 미션 필요 · 바우처 출발 30일 전", state: "wait" }
       ]
     },
     {
