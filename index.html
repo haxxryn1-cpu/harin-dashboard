@@ -516,43 +516,34 @@
    DATA — 매일 아침 이 블록만 바꾸면 대시보드 전체가 갱신됩니다.
    ============================================================ */
 const DATA = {
-  updatedAt: "2026-12-09T19:06:00+09:00",
-  updatedLabel: "12.09 19:06",
-  fullLabel: "2026.12.09 19:06",
+  updatedAt: "2026-12-10T10:37:00+09:00",
+  updatedLabel: "12.10 10:37",
+  fullLabel: "2026.12.10 10:37",
 
   weather: {
     place: "서울 구로구",
-    condition: "흐림",
-    icon: "☁️",
-    temp: 5,
-    high: 7,
-    low: 5,
-    rain: 92,
-    humidity: 79,
+    condition: "비",
+    icon: "🌧️",
+    temp: 4,
+    high: 6,
+    low: 3,
+    rain: 100,
+    humidity: 90,
     pm10: "좋음",
     pm25: "좋음",
-    observed: "19:05 기준"
+    observed: "10:34 기준"
   },
 
   // start: 기준 시각(카운트다운 대상), end: 범위 일정의 끝(없으면 null)
   events: [
     {
-      title: "김포 LH 사우동 서류제출",
-      sub: "12.7 (월) 10:00 – 12.9 (수) 16:00 · 접수번호 128",
-      start: "2026-12-07T10:00:00+09:00",
-      end: "2026-12-09T16:00:00+09:00",
-      startNote: "12.7 10:00 시작",
-      tone: "mint",
-      nextNote: "12.8 10:21 최종 제출 완료 · 순번 발표 2027.2.26"
-    },
-    {
-      title: "발리 신혼여행 이벤트 확정",
-      sub: "12.10 (목) 발표 · 희망 2027.11.03~04 출발 / 11.08~09 귀국",
+      title: "서울시 청년 시정 서포터즈 접수",
+      sub: "12.10 (목) 10:00 – 12.15 (화) 17:00 · 208명 추첨",
       start: "2026-12-10T10:00:00+09:00",
-      end: null,
-      startNote: "12.10 확정 발표",
-      tone: "rose",
-      nextNote: "확정 소식 오면 바로 일정·코스 계획 수립"
+      end: "2026-12-15T17:00:00+09:00",
+      startNote: "12.10 10:00 접수 시작",
+      tone: "mint",
+      nextNote: "제주 여행 전 신청 여부 결정 · 홍보·콘텐츠 직무 / 12.18 16:00 발표"
     },
     {
       title: "김포 – 제주 여행",
@@ -603,8 +594,10 @@ const DATA = {
 
   todoGroups: [
     {
-      name: "@AventusXcom 이벤트·공모전 (12/9)",
+      name: "공공기관 이벤트·공모전 (12월)",
       items: [
+        { id: "evt-acrc-survey", title: "국민권익위 대표 홈페이지 만족도 조사", sub: "12/17 마감 · 모바일 상품권 5천원 50명 · 응모 완료(12/10 오전)", state: "done" },
+        { id: "evt-jeju-nolda", title: "제주인놀다 이용자 만족도 조사", sub: "12/23 마감 · CU 5천원 선착순 400명 · 응모 완료(12/10 오전)", state: "done" },
         { id: "evt-mpm-recommend", title: "인사혁신처 우리가 쓰는 국민추천제 첫 문장 공모", sub: "12/31 마감 · 최우수 10만원·커피 1만원 165명 · 네이버폼 응모 완료", state: "done" },
         { id: "evt-danjong-slogan", title: "제60회 단종문화제 슬로건 공모전", sub: "12/17 마감 · 대상 100만원 (총 200만원) · 네이버폼 응모 완료", state: "done" },
         { id: "evt-gg-hot-w2", title: "경기도 뉴스레터 연말 퀴즈 2주차", sub: "12/7 마감 · 네이버페이 5천원 50명 · 응모 완료", state: "done" },
@@ -628,6 +621,7 @@ const DATA = {
     {
       name: "이직 준비",
       items: [
+        { id: "job-seoul-supporters", title: "서울시 청년 시정 서포터즈 (208명 추첨)", sub: "12/15 17:00 접수 마감 · 여행 전 신청 여부 결정 · 만근 약 151만원(2027.1.4~30)", state: "wait" },
         { id: "job-honeymoon", title: "허니문리조트", sub: "12/16 (수) 15:00 면접 확정 · 오후 반차 (청담동 도산대로 506)", state: "wait" },
         { id: "job-hackers", title: "해커스 교육그룹 [SNS 기획&운영]", sub: "11/30 지원 · 서류 합격 · 12/14 면접 불참 확정 (제주 일정 유지)", state: "done" },
         { id: "job-sunatfood", title: "㈜썬앳푸드", sub: "12/7 잡코리아 지원 · 12/8 이력서 열람 (결과 대기)", state: "wait" },
@@ -639,7 +633,7 @@ const DATA = {
       name: "결혼 준비 · 서울스냅 & 발리",
       items: [
         { id: "wed-snap", title: "서울스냅 당첨 · 당일 헤메 알아보기", sub: "마포 2인 20만원 이하 4곳 추천 (모즈 16만·바이블리 16.5만 등) · 선택 대기", state: "wait" },
-        { id: "wed-bali", title: "발리 신혼여행 이벤트 확정 대기", sub: "12/10 확정 발표 · 희망 2027.11.03~04 출발 / 11.08~09 귀국", state: "wait" }
+        { id: "wed-bali", title: "발리 신혼여행 이벤트 확정 대기", sub: "12/10 발표일 · 아직 결과 소식 없음 · 희망 2027.11.03~04 출발 / 11.08~09 귀국", state: "wait" }
       ]
     },
     {
