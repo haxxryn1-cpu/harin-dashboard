@@ -449,7 +449,7 @@
         <span class="pt">제주</span>
       </div>
       <div class="price">
-        <div class="now"><b id="flyLow">TW715</b><small>13:45</small></div>
+        <div class="now"><b id="flyLow">TW715</b><small> 13:45</small></div>
         <div class="alt">왕복 예약 완료<b id="flyAlt">체크인 완료</b></div>
       </div>
       <div class="fare">
@@ -537,15 +537,6 @@ const DATA = {
   // start: 기준 시각(카운트다운 대상), end: 범위 일정의 끝(없으면 null)
   events: [
     {
-      title: "서울시 청년 시정 서포터즈 접수",
-      sub: "12.10 (목) 10:00 – 12.15 (화) 17:00 · 208명 추첨",
-      start: "2026-12-10T10:00:00+09:00",
-      end: "2026-12-15T17:00:00+09:00",
-      startNote: "12.10 10:00 접수 시작",
-      tone: "mint",
-      nextNote: "제주 다녀와 12.15 17:00까지 신청 여부 결정 · 홍보·콘텐츠 직무 / 12.18 16:00 발표"
-    },
-    {
       title: "김포 – 제주 여행",
       sub: "12.11 (금) – 12.14 (월) · 3박 4일",
       start: "2026-12-11T13:45:00+09:00",
@@ -553,6 +544,15 @@ const DATA = {
       startNote: "오늘 13:45 출발",
       tone: "sun",
       nextNote: "TW715 13:45 김포 출발 · 12:20까지 공항 도착 권장 · 온라인 체크인 완료(2명) / 오는 편 12.14 ZE212 13:30"
+    },
+    {
+      title: "서울시 청년 시정 서포터즈 접수",
+      sub: "12.10 (목) 10:00 – 12.15 (화) 17:00 · 208명 추첨",
+      start: "2026-12-10T10:00:00+09:00",
+      end: "2026-12-15T17:00:00+09:00",
+      startNote: "12.10 10:00 접수 시작",
+      tone: "mint",
+      nextNote: "제주 다녀와 12.15 17:00까지 신청 여부 결정 · 홍보·콘텐츠 직무 / 12.18 16:00 발표"
     },
     {
       title: "제주 드레스 피팅 (러브지 · 캄포데)",
@@ -653,7 +653,7 @@ const DATA = {
     {
       name: "이직 준비",
       items: [
-        { id: "job-seoul-supporters", title: "서울시 청년 시정 서포터즈 (208명 추첨)", sub: "12/15 17:00 접수 마감 · 여행 전 신청 여부 결정 · 만근 약 151만원(2027.1.4~30)", state: "wait" },
+        { id: "job-seoul-supporters", title: "서울시 청년 시정 서포터즈 (208명 추첨)", sub: "12/15 17:00 접수 마감 · 제주 다녀와 신청 여부 결정 · 만근 약 151만원(2027.1.4~30)", state: "wait" },
         { id: "job-honeymoon", title: "허니문리조트", sub: "12/16 (수) 15:00 면접 확정 · 오후 반차 (청담동 도산대로 506)", state: "wait" },
         { id: "job-hackers", title: "해커스 교육그룹 [SNS 기획&운영]", sub: "11/30 지원 · 서류 합격 · 12/14 면접 불참 확정 (제주 일정 유지)", state: "done" },
         { id: "job-sunatfood", title: "㈜썬앳푸드", sub: "12/7 잡코리아 지원 · 12/8 이력서 열람 (결과 대기)", state: "wait" },
