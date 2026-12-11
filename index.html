@@ -439,7 +439,7 @@
   </section>
 
   <section class="fade">
-    <div class="sec-head"><h2>김포 – 제주</h2><span id="flyDate">12.11 – 12.14 · 1인</span></div>
+    <div class="sec-head"><h2>김포 – 제주</h2><span id="flyDate">12.11 – 12.14 · 2명</span></div>
     <div class="card flight">
       <div class="route">
         <span class="pt">김포</span>
@@ -449,15 +449,15 @@
         <span class="pt">제주</span>
       </div>
       <div class="price">
-        <div class="now"><b id="flyLow">88,400</b><small>원~</small></div>
-        <div class="alt">퇴근 후 + 저녁 복귀<b id="flyAlt">93,900원~</b></div>
+        <div class="now"><b id="flyLow">TW715</b><small>13:45</small></div>
+        <div class="alt">왕복 예약 완료<b id="flyAlt">체크인 완료</b></div>
       </div>
       <div class="fare">
-        <div><span>가는 편 <em>12.11 금</em></span><b id="flyGo">트리니티 17:20 · 47,500원</b></div>
-        <div><span>오는 편 <em>12.14 월</em></span><b id="flyBack">트리니티 08:45 · 40,900원</b></div>
+        <div><span>가는 편 <em>12.11 금</em></span><b id="flyGo">TW715 13:45 · 김포 → 제주</b></div>
+        <div><span>오는 편 <em>12.14 월</em></span><b id="flyBack">ZE212 13:30 · 제주 → 김포</b></div>
       </div>
     </div>
-    <p class="note" id="flyNote">11.29 09:35 조회 기준 · 가격은 수시로 바뀌어요</p>
+    <p class="note" id="flyNote">온라인 체크인 완료(2명) · 12:20까지 김포공항 도착 권장</p>
   </section>
 
   <section class="fade">
@@ -516,22 +516,22 @@
    DATA — 매일 아침 이 블록만 바꾸면 대시보드 전체가 갱신됩니다.
    ============================================================ */
 const DATA = {
-  updatedAt: "2026-12-11T06:30:00+09:00",
-  updatedLabel: "12.11 06:30",
-  fullLabel: "2026.12.11 06:30",
+  updatedAt: "2026-12-11T10:15:00+09:00",
+  updatedLabel: "12.11 10:15",
+  fullLabel: "2026.12.11 10:15",
 
   weather: {
     place: "서울 구로구",
     condition: "흐림",
     icon: "☁️",
-    temp: 5,
-    high: 5,
-    low: 3,
-    rain: 27,
-    humidity: 88,
+    temp: 4,
+    high: 8,
+    low: 2,
+    rain: 0,
+    humidity: 79,
     pm10: "좋음",
     pm25: "좋음",
-    observed: "19:05 기준 · 체감 5°"
+    observed: "10:12 기준 · 체감 4°"
   },
 
   // start: 기준 시각(카운트다운 대상), end: 범위 일정의 끝(없으면 null)
@@ -543,16 +543,16 @@ const DATA = {
       end: "2026-12-15T17:00:00+09:00",
       startNote: "12.10 10:00 접수 시작",
       tone: "mint",
-      nextNote: "제주 여행 전 신청 여부 결정 · 홍보·콘텐츠 직무 / 12.18 16:00 발표"
+      nextNote: "제주 다녀와 12.15 17:00까지 신청 여부 결정 · 홍보·콘텐츠 직무 / 12.18 16:00 발표"
     },
     {
       title: "김포 – 제주 여행",
       sub: "12.11 (금) – 12.14 (월) · 3박 4일",
       start: "2026-12-11T13:45:00+09:00",
       end: "2026-12-14T14:45:00+09:00",
-      startNote: "12.11 출발",
+      startNote: "오늘 13:45 출발",
       tone: "sun",
-      nextNote: "TW715 13:45 온라인 체크인 완료(2명) · 모바일 탑승권 저장 / 오는 편 ZE212 13:30"
+      nextNote: "TW715 13:45 김포 출발 · 12:20까지 공항 도착 권장 · 온라인 체크인 완료(2명) / 오는 편 12.14 ZE212 13:30"
     },
     {
       title: "제주 드레스 피팅 (러브지 · 캄포데)",
@@ -605,6 +605,11 @@ const DATA = {
     {
       name: "공공기관 이벤트·공모전 (12월)",
       items: [
+        { id: "evt-kwave-bigdata", title: "K-Wave AI 한류 빅데이터 대시보드 만족도 조사", sub: "12/11 마감 · 배민 1만원 20명 · 응모 완료(12/11 오전)", state: "done" },
+        { id: "evt-daegu-donggu", title: "2026 대구 동구 SNS 만족도 조사", sub: "12/16 마감 · 스벅 커피 100명 · 발표 12/17 · 응모 완료(12/11 오전)", state: "done" },
+        { id: "evt-gyeongnam-youth", title: "2026 경남청년 온라인 채널 만족도 조사", sub: "12/15 23:30 마감 · 올리브영 5천원 100명 · 발표 12/18 · 응모 완료(12/11 오전)", state: "done" },
+        { id: "evt-policybrief-news", title: "정책브리핑 뉴스레터 「솔직히 어떠세요?」", sub: "12/11 발표 확인 · 미당첨", state: "done" },
+        { id: "evt-seoul-influencer", title: "2026 서울 인플루언서 어워즈 온라인 투표", sub: "12/11 발표 확인 · 미당첨", state: "done" },
         { id: "evt-storm-ox", title: "풍수해·지진재해보험 OX 퀴즈", sub: "12/12 마감 · 편의점 5천원 1,000명 · 발표 12/18 이내 · 응모 완료(12/11 오전)", state: "done" },
         { id: "evt-scienceall", title: "사이언스올 이용 만족도 조사", sub: "12/13 마감 · 네이버페이 2만(10명)·5천(200명) · 발표 12/16 · 응모 완료(12/11 오전)", state: "done" },
         { id: "evt-kimst-insight", title: "해양수산과학기술진흥원 KIMST INSIGHT 4차 조사", sub: "12/11 18:00 마감 · 커피 1만원 200명 · 발표 12/15 · 응모 완료(12/11 오전)", state: "done" },
@@ -630,6 +635,13 @@ const DATA = {
         { id: "evt-fire-sns", title: "소방청 공식 SNS 만족도 조사", sub: "12/13 마감 · 590명 · 응모 완료 · 기프티콘 12/21 발송", state: "done" },
         { id: "evt-region-nculture", title: "2026 지역N문화 만족도 조사", sub: "12/16 마감 · 110명 · 응모 완료 · 발표 12/18", state: "done" },
         { id: "evt-goesan-vote", title: "괴산군 최고의 콘텐츠 투표", sub: "12/14 23:30 마감 · 5,000원 100명 · 응모 완료", state: "done" },
+      ]
+    },
+    {
+      name: "쿠팡 리뷰 · 체험단",
+      items: [
+        { id: "cp-reviewable", title: "쿠팡 상품 리뷰", sub: "12/3까지 103건 작성 완료 · 작성 가능 0건 · 리무브 스킨브라 12/11 도착 후 작성 가능", state: "wait" },
+        { id: "cp-trial", title: "쿠팡 체험단", sub: "와우 회원 초대제(별도 신청 창구 없음) · 12/11 확인 기준 초대 메일·탭 없음", state: "" }
       ]
     },
     {
@@ -665,11 +677,11 @@ const DATA = {
   ],
 
   flight: {
-    low: "88,400",
-    alt: "93,900원~",
-    go: "트리니티 17:20 · 47,500원",
-    back: "트리니티 08:45 · 40,900원",
-    note: "11.29 09:35 조회 기준 · 퇴근 후 조합은 19:05 제주항공 + 21:25 이스타"
+    low: "TW715",
+    alt: "체크인 완료",
+    go: "TW715 13:45 · 김포 → 제주",
+    back: "ZE212 13:30 · 제주 → 김포",
+    note: "온라인 체크인 완료(2명) · 12:20까지 김포공항 도착 권장"
   }
 };
 /* ============================================================ */
