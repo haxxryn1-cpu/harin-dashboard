@@ -478,12 +478,12 @@
         <div class="head">
           <div class="t">네이버페이</div>
         </div>
-        <div class="badge mint" style="margin-top:9px;display:inline-block">럭키볼 1개 · 12/12 11:59까지</div>
+        <div class="badge mint" style="margin-top:9px;display:inline-block">12/12 점검 보류 · 로그아웃</div>
         <div class="nums" style="margin-top:11px">
           <div><div class="kk">포인트</div><div class="vv">375<small>원</small></div></div>
           <div><div class="kk">머니</div><div class="vv">393<small>원</small></div></div>
         </div>
-        <p class="note" style="margin:11px 0 0">12/11 15:00 점검 반영 · 거들팬티 구매확정 대기 · 럭키볼은 Npay 앱에서</p>
+        <p class="note" style="margin:11px 0 0">12/12 12:09 점검 보류(로그아웃·영수증 캡차) · 잔액 변동 없음 · 거들팬티 구매확정 대기</p>
       </div>
     </div>
   </section>
@@ -516,22 +516,22 @@
    DATA — 매일 아침 이 블록만 바꾸면 대시보드 전체가 갱신됩니다.
    ============================================================ */
 const DATA = {
-  updatedAt: "2026-12-12T10:10:00+09:00",
-  updatedLabel: "12.12 10:10",
-  fullLabel: "2026.12.12 10:10",
+  updatedAt: "2026-12-12T15:05:00+09:00",
+  updatedLabel: "12.12 15:05",
+  fullLabel: "2026.12.12 15:05",
 
   weather: {
     place: "제주 노형동 (여행 중)",
-    condition: "흐림",
-    icon: "☁️",
-    temp: 7,
+    condition: "구름조금",
+    icon: "⛅",
+    temp: 9,
     high: 9,
     low: 7,
     rain: 0,
-    humidity: 77,
+    humidity: 69,
     pm10: "좋음",
     pm25: "좋음",
-    observed: "10:07 기준 · 체감 3° · 낮 구름조금 9°/7° · 밤 이슬비 41% · 12.13 비 97%"
+    observed: "15:05 기준 · 체감 6° · 밤 이슬비 33% · 12.13 비 98% · 12.14 비 91%"
   },
 
   // start: 기준 시각(카운트다운 대상), end: 범위 일정의 끝(없으면 null)
@@ -543,7 +543,7 @@ const DATA = {
       end: "2026-12-14T14:45:00+09:00",
       startNote: "TW715 15:00 제주 도착",
       tone: "sun",
-      nextNote: "12.12 14:00 러브지제주 → 15:30 캄포데피오리 · 12.13 13:20 ZE212 온라인 체크인 오픈 · 12.14 ZE212 13:30 복귀(그날 비 92%)"
+      nextNote: "지금 캄포데피오리 피팅 중(15:30~17:00) · 12.13 13:20 ZE212 온라인 체크인 오픈 · 12.14 ZE212 13:30 복귀(비 91%)"
     },
     {
       title: "서울시 청년 시정 서포터즈 접수",
@@ -556,12 +556,12 @@ const DATA = {
     },
     {
       title: "제주 드레스 피팅 (러브지 · 캄포데)",
-      sub: "12.12 (토) 14:00 러브지제주 → 15:30 캄포데피오리",
+      sub: "12.12 (토) 14:00 러브지제주 → 15:30 캄포데피오리 · 지금 피팅 중",
       start: "2026-12-12T14:00:00+09:00",
       end: "2026-12-12T17:00:00+09:00",
       startNote: "12.12 14:00 피팅",
       tone: "rose",
-      nextNote: "다랑곶4길 10 → 정실5길 55 (차·택시 약 16분) · 오늘 구름조금 9°/7° 강수 0% (밤 이슬비 41%)"
+      nextNote: "다랑곶4길 10 → 정실5길 55 (차·택시 약 16분) · 오늘 구름조금 9°/7° 강수 0% (밤 이슬비 33%) · 17:00까지"
     },
     {
       title: "SH 장기안심주택 2차",
@@ -618,7 +618,9 @@ const DATA = {
         { id: "evt-nps-onair", title: "국민연금 '온에어' 새 단장 초성 퀴즈", sub: "12/17 23:30 마감 · 다이소 5천원 60명 · 12월 중 발송 · 응모 완료(12/12 오전)", state: "done" },
         { id: "evt-daejeon-facility", title: "대전시설관리공단 경영 우수사례 시민 투표", sub: "12/16 23:30 마감 · 모바일 기프티콘 40명 · 응모 완료(12/12 오전)", state: "done" },
         { id: "evt-saemangeum-survey", title: "새만금개발공사 홈페이지 만족도 조사", sub: "12/20 23:30 마감 · 이디야 아메리카노 60명 · 발표 12/23 · 응모 완료(12/12 오전)", state: "done" },
-        { id: "evt-incheon-imap", title: "인천 I-MAP 공간정보 포털 만족도 조사 (보류)", sub: "12/13 마감 · 커피 5천원 50명 · 사이트 미로딩으로 오후 재시도 예정", state: "wait" },
+        { id: "evt-incheon-imap", title: "인천 I-MAP 공간정보 포털 만족도 조사", sub: "12/13 마감 · 커피 5천원 50명 · 지급 12/15 · 응모 완료(12/12 오후, 재시도 성공)", state: "done" },
+        { id: "evt-saemangeum-sns", title: "새만금개발공사 2026년 SNS 만족도 조사", sub: "12/20 23:30 마감 · BBQ·컴포즈 45명 · 발표 12/23 · 응모 완료(12/12 오후)", state: "done" },
+        { id: "evt-national-normalization", title: "정부 〈국가정상화 프로젝트〉 캠페인 만족도 조사", sub: "12/31 마감 · 상품권·편의점 200명 · 발표 2027-01-08 · 응모 완료(12/12 오후)", state: "done" },
         { id: "evt-reb-rtech", title: "한국부동산원 부동산테크 시세 퀴즈", sub: "12/13 마감 · GS25 1만원권 350명 · 개별 통보 · 응모 완료(12/12 오전)", state: "done" },
         { id: "evt-daejeon-childcare", title: "대전육아종합지원센터 기쁨ON 만족도 조사", sub: "12/13 마감 · 모바일 기프티콘 15명 · 발표 12/14 15:00 · 응모 완료(12/12 오전)", state: "done" },
         { id: "evt-suwon-museum", title: "수원시립미술관 홈페이지 만족도 조사", sub: "12/12 마감 · 모바일 커피 20명 · 응모 완료(12/12 오전)", state: "done" },
@@ -705,7 +707,7 @@ const DATA = {
     alt: "탑승 완료",
     go: "TW715 13:45 · 김포 → 제주",
     back: "ZE212 13:30 · 제주 → 김포",
-    note: "TW715 15:00 제주 도착(2명) · 복귀 12.14 13:30 ZE212 · 온라인 체크인 12.13 13:20 오픈 · 제주 12.13 비 97% · 12.14 비 92%"
+    note: "TW715 15:00 제주 도착(2명) · 복귀 12.14 13:30 ZE212 · 온라인 체크인 12.13 13:20 오픈 · 제주 12.13 비 98% · 12.14 비 91%"
   }
 };
 /* ============================================================ */
