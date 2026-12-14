@@ -439,7 +439,7 @@
   </section>
 
   <section class="fade">
-    <div class="sec-head"><h2>김포 – 제주</h2><span id="flyDate">12.11 – 12.14 · 2명</span></div>
+    <div class="sec-head"><h2>김포 – 제주</h2><span id="flyDate">12.11 – 12.14 · 2명 · 귀경 완료</span></div>
     <div class="card flight">
       <div class="route">
         <span class="pt">김포</span>
@@ -478,12 +478,13 @@
         <div class="head">
           <div class="t">네이버페이</div>
         </div>
-        <div class="badge mint" style="margin-top:9px;display:inline-block">12/12 점검 보류 · 로그아웃</div>
+        <div class="badge mint" style="margin-top:9px;display:inline-block">12/14 로그인 복구 · +15원 적립</div>
         <div class="nums" style="margin-top:11px">
-          <div><div class="kk">포인트</div><div class="vv">375<small>원</small></div></div>
+          <div><div class="kk">포인트</div><div class="vv">390<small>원</small></div></div>
           <div><div class="kk">머니</div><div class="vv">393<small>원</small></div></div>
+          <div><div class="kk">적립 예정</div><div class="vv">247<small>원</small></div></div>
         </div>
-        <p class="note" style="margin:11px 0 0">12/12 12:09 점검 보류(로그아웃·영수증 캡차) · 잔액 변동 없음 · 거들팬티 구매확정 대기</p>
+        <p class="note" style="margin:11px 0 0">12/14 12:11 삼성증권 IRP 15원 적립 · 올리브영 김포공항 뽑기·럭키볼 1개는 폰 앱에서만</p>
       </div>
     </div>
   </section>
@@ -516,22 +517,22 @@
    DATA — 매일 아침 이 블록만 바꾸면 대시보드 전체가 갱신됩니다.
    ============================================================ */
 const DATA = {
-  updatedAt: "2026-12-14T10:15:00+09:00",
-  updatedLabel: "12.14 10:15",
-  fullLabel: "2026.12.14 10:15",
+  updatedAt: "2026-12-14T15:07:00+09:00",
+  updatedLabel: "12.14 15:07",
+  fullLabel: "2026.12.14 15:07",
 
   weather: {
-    place: "제주 노형동 (오늘 귀경)",
-    condition: "비 · 오후까지 이어짐",
-    icon: "🌧",
-    temp: 10,
-    high: 11,
-    low: 9,
-    rain: 100,
-    humidity: 90,
+    place: "서울 구로구 (귀경 완료)",
+    condition: "흐림 · 구름 많음",
+    icon: "☁️",
+    temp: 8,
+    high: 8,
+    low: 3,
+    rain: 0,
+    humidity: 55,
     pm10: "좋음",
     pm25: "좋음",
-    observed: "10:11 기준 · 체감 5° · 바람 17km/h 북풍 · 지금 비, 오후까지 계속 · 12.14 비 100%(13:30 출발 무렵 77%) · 12.15 비 90% · 서울 구로는 6° 흐림(오늘 8°/3°, 비 없음)"
+    observed: "15:05 기준 · 체감 3° · 바람 13km/h 북동풍 · 지금 흐림, 강수 0% · 오늘 흐림(이슬비 45%) 8°/3° · 12.15 흐림 0% · 12.16 비 79% · 12.17 비 90% · 제주는 오늘 비 100% 속 ZE212 13:30 출발"
   },
 
   // start: 기준 시각(카운트다운 대상), end: 범위 일정의 끝(없으면 null)
@@ -543,7 +544,7 @@ const DATA = {
       end: "2026-12-14T14:45:00+09:00",
       startNote: "TW715 15:00 제주 도착",
       tone: "sun",
-      nextNote: "오늘 13:30 ZE212 복귀 · 트립닷컴 09:31 정시 운항 안내(도착 14:19 예상) · 오늘 비 100%, 공항 이동은 여유 있게"
+      nextNote: "오늘 ZE212 13:30 제주 출발 · 김포 14:45 도착 예정(정시 운항 안내 기준) · 3박 4일 여행 종료"
     },
     {
       title: "서울시 청년 시정 서포터즈 접수",
@@ -570,7 +571,7 @@ const DATA = {
       end: "2026-12-14T12:55:00+09:00",
       startNote: "12.13 13:30 체크인 오픈",
       tone: "sun",
-      nextNote: "오늘 12:55 마감 · 13:30편 · 트립닷컴 정시 운항(도착 14:19 예상) · 카운터 42-47 · 게이트 D"
+      nextNote: "오늘 12:55 마감 · 탑승 완료 · 카운터 42-47 · 게이트 D"
     },
     {
       title: "SH 장기안심주택 2차",
@@ -579,16 +580,7 @@ const DATA = {
       end: "2026-12-16T17:00:00+09:00",
       startNote: "12.14 10:00 시작",
       tone: "lav",
-      nextNote: "오늘 10:00 접수 시작 · 12.16 17:00 마감 · 보증금 40~50% 무이자 지원 · 서류는 12.24까지 등기"
-    },
-    {
-      title: "허니문리조트 면접",
-      sub: "12.16 (수) 15:00 · 오후 반차",
-      start: "2026-12-16T15:00:00+09:00",
-      end: null,
-      startNote: "12.16 15:00 면접",
-      tone: "mint",
-      nextNote: "강남구 도산대로 506 재정빌딩 2층 (청담동)"
+      nextNote: "오늘 10:32 인터넷 청약 신청 완료 · 12.16 17:00 접수 마감 · 12.24까지 등기우편 서류 전원 필수(12.18 알림) · 보증금 40~50% 무이자"
     },
     {
       title: "검색광고마케터 1급 시험",
@@ -606,7 +598,7 @@ const DATA = {
       end: "2026-12-19T12:00:00+09:00",
       startNote: "12.14 11:00 시작",
       tone: "lav",
-      nextNote: "오늘 11:00 오픈 · 12.19 12:00까지 · 크롬·웹캠·마이크·스마트폰 감독 환경 점검 · 미완료면 12.19 응시 불가"
+      nextNote: "오늘 11:00 오픈 · 완료 여부 확인 필요 · 12.19 12:00까지 · 미완료면 12.19 응시 불가"
     },
     {
       title: "퇴사 · 아티피셜컨설팅",
@@ -630,8 +622,10 @@ const DATA = {
 
   todoGroups: [
     {
-      name: "공공기관 이벤트·공모전 (12월) · 64건 (완료 57 · 보류·미응모 7)",
+      name: "공공기관 이벤트·공모전 (12월) · 66건 (완료 59 · 보류·미응모 7)",
       items: [
+        { id: "evt-cohesion-proposal", title: "모두의 국민통합 12월 제안 이벤트", sub: "12/17 마감 · 문화상품권 5만·3만·1만 총 60명 · 12월 중 발표 · 응모 완료(12/14 오후)", state: "done" },
+        { id: "evt-nlk-today-quiz", title: "국립중앙도서관 <오늘의 도서관> 12월호 퀴즈", sub: "12/14 23:59 마감 · 커피 1만원 2명 · 발표 다음 호 · 응모 완료(12/14 오후)", state: "done" },
         { id: "evt-tour100-stamp", title: "오알엔 한국관광100선 스탬프투어 만족도 조사", sub: "12/14 12:00 마감 · 메가커피 아이스아메리카노 100명 · 응모 완료(12/14 오전)", state: "done" },
         { id: "evt-gangbuk-youtube", title: "강북구 2026 유튜브·SNS 만족도 조사", sub: "12/14 23:30 마감 · 모바일상품권 1만원 200명 · 응모 완료(12/14 오전)", state: "done" },
         { id: "evt-kotsa-truck", title: "한국교통안전공단 화물차 최고속도제한 스티커 인식도 조사", sub: "12/14 마감 · 커피쿠폰 100명 · 응모 완료(12/14 오전)", state: "done" },
@@ -708,7 +702,8 @@ const DATA = {
     {
       name: "공공임대 서류",
       items: [
-        { id: "doc-me", title: "김포 LH 사우동 서류제출", sub: "12/8 10:21 최종 제출 완료 · 순번 발표 2027.2.26", state: "done" }
+        { id: "doc-me", title: "김포 LH 사우동 서류제출", sub: "12/8 10:21 최종 제출 완료 · 12/14 10:58 보완서류(임대차계약서+확정일자) 메일 발송 · 순번 발표 2027.2.26", state: "done" },
+        { id: "doc-sh-2nd", title: "SH 2차 보증금지원형 장기안심주택", sub: "12/14 10:32 인터넷 청약 신청 완료 · 12/16 17:00 접수 마감 · 12/24까지 등기우편 서류 전원 필수(12/18 알림)", state: "wait" }
       ]
     },
     {
@@ -716,7 +711,7 @@ const DATA = {
       items: [
         { id: "job-kait-exam", title: "검색광고마케터 1급 (제2604회)", sub: "12/19 (토) 13:30 입실 · 사전환경테스트 12/14 11:00~12/19 12:00 필수(MUST) · 수험번호는 마이페이지 접수현황", state: "wait" },
         { id: "job-seoul-supporters", title: "서울시 청년 시정 서포터즈 (208명 추첨)", sub: "12/15 17:00 접수 마감 · 제주 다녀와 신청 여부 결정 · 만근 약 151만원(2027.1.4~30)", state: "wait" },
-        { id: "job-honeymoon", title: "허니문리조트", sub: "12/16 (수) 15:00 면접 확정 · 오후 반차 (청담동 도산대로 506)", state: "wait" },
+        { id: "job-honeymoon", title: "허니문리조트 [브랜딩 콘텐츠 마케터]", sub: "12/16 면접 취소 — 회사 사정(12/14 11:53 유대현 실장 문자) · 반차도 취소", state: "done" },
         { id: "job-hackers", title: "해커스 교육그룹 [SNS 기획&운영]", sub: "11/30 지원 · 서류 합격 · 12/14 면접 불참 확정 (제주 일정 유지)", state: "done" },
         { id: "job-sunatfood", title: "㈜썬앳푸드", sub: "12/7 잡코리아 지원 · 12/8 이력서 열람 (결과 대기)", state: "wait" },
         { id: "job-unicorn", title: "유어유니콘 [콘텐츠 마케터 신입]", sub: "12/1 지원 · 12/7 서류 불합격", state: "done" },
@@ -748,10 +743,10 @@ const DATA = {
 
   flight: {
     low: "TW715",
-    alt: "탑승 완료",
-    go: "TW715 13:45 · 김포 → 제주",
-    back: "ZE212 13:30 · 제주 → 김포",
-    note: "TW715 15:00 제주 도착(2명) · 복귀 오늘 13:30 ZE212(이스타항공) · 도착 14:19 예상(예정 14:45) · 카운터 42-47 · 게이트 D · 제주 오늘 비 100%(출발 무렵 77%) · 김포 6° 흐림"
+    alt: "왕복 완료",
+    go: "TW715 13:45 · 김포 → 제주 (12.11 완료)",
+    back: "ZE212 13:30 · 제주 → 김포 (오늘 귀경)",
+    note: "여행 종료 · TW715 12.11 15:00 제주 도착(2명) · ZE212 오늘 13:30 제주 출발 → 김포 14:45 도착 예정(정시 운항 안내) · 카운터 42-47 · 게이트 D · 제주 오늘 비 100% 속 출발, 김포 8° 흐림"
   }
 };
 /* ============================================================ */
