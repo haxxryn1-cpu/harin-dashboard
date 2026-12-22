@@ -517,22 +517,22 @@
    DATA — 매일 아침 이 블록만 바꾸면 대시보드 전체가 갱신됩니다.
    ============================================================ */
 const DATA = {
-  updatedAt: "2026-12-22T15:05:00+09:00",
-  updatedLabel: "12.22 15:05",
-  fullLabel: "2026.12.22 15:05",
+  updatedAt: "2026-12-22T19:05:00+09:00",
+  updatedLabel: "12.22 19:05",
+  fullLabel: "2026.12.22 19:05",
 
   weather: {
     place: "서울 구로구",
-    condition: "흐림",
+    condition: "구름많음",
     icon: "☁️",
-    temp: 6,
-    high: 6,
+    temp: 4,
+    high: 7,
     low: 0,
     rain: 0,
-    humidity: 55,
+    humidity: 67,
     pm10: "보통",
-    pm25: "나쁨",
-    observed: "15:02 기준 · 체감 5° · 바람 6km/h 남서풍 · 흐림, 강수확률 0% · 미세먼지 58µg/m³(보통)·초미세먼지 36µg/m³(1h 나쁨, 14시 철산동) · 내일 12.23(수) 흐림(0%, 8°/2°)"
+    pm25: "보통",
+    observed: "19:02 기준 · 체감 4° · 바람 4km/h 남동풍 · 구름많음, 강수확률 0% · 미세먼지 35µg/m³(보통)·초미세먼지 23µg/m³(보통, 18시 철산동) · 내일 12.23(수) 이슬비/흐림(48%, 8°/2°)"
   },
 
   // start: 기준 시각(카운트다운 대상), end: 범위 일정의 끝(없으면 null)
@@ -842,9 +842,12 @@ const DATA = {
     {
       name: "이직 준비",
       items: [
+        { id: "job-teamluren", title: "Team Luren [브랜드 콘텐츠 마케터]", sub: "12/22 10:50 하린님 회신 → 18:29 대표 '지금 가능할까요?' 답장 수신 · 통화 회신 필요", state: "wait" },
+        { id: "job-piehealthcare", title: "㈜파이헬스케어(Pie Healthcare)", sub: "12/22 16:17 잡코리아 지원 완료 · 16:49 이력서 열람 (결과 대기)", state: "wait" },
+        { id: "job-ybrands", title: "㈜와이브랜즈", sub: "12/22 16:24 잡코리아 지원 완료 (결과 대기)", state: "wait" },
+        { id: "job-petfriends", title: "(주)펫프렌즈 [콘텐츠 마케터]", sub: "12/22 15:59 리멤버 지원 완료 (결과 대기)", state: "wait" },
         { id: "job-lalasweet", title: "라라스윗 ((주) 오디너리) [콘텐츠 마케터]", sub: "12/22 11:05 입사지원 완료 (결과 대기)", state: "wait" },
         { id: "job-ifamilysc", title: "아이패밀리SC [누즈팀 비주얼 콘텐츠 마케터]", sub: "12/22 11:18 입사지원 완료 (결과 대기)", state: "wait" },
-        { id: "job-teamluren", title: "Team Luren [브랜드 콘텐츠 마케터]", sub: "12/21 20:20 답장 수신 · 12/22 오전 하린님 직접 별도 회신 완료 (후속 대기)", state: "wait" },
         { id: "job-kait-exam", title: "검색광고마케터 1급 (제2604회)", sub: "12/19 (토) 13:30 시험 · 전날 응시 포기 의사(미응시) · 2027.1월 AI광고마케팅전문가로 개편", state: "done" },
         { id: "job-honeymoon", title: "허니문리조트 [브랜딩 콘텐츠 마케터]", sub: "12/16 면접 취소 — 회사 사정(12/14 11:53 유대현 실장 문자) · 반차도 취소", state: "done" },
         { id: "job-hackers", title: "해커스 교육그룹 [SNS 기획&운영]", sub: "11/30 지원 · 서류 합격 · 12/14 면접 불참 확정 (제주 일정 유지)", state: "done" },
