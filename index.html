@@ -517,22 +517,22 @@
    DATA — 매일 아침 이 블록만 바꾸면 대시보드 전체가 갱신됩니다.
    ============================================================ */
 const DATA = {
-  updatedAt: "2026-12-23T15:05:00+09:00",
-  updatedLabel: "12.23 15:05",
-  fullLabel: "2026.12.23 15:05",
+  updatedAt: "2026-12-23T19:05:00+09:00",
+  updatedLabel: "12.23 19:05",
+  fullLabel: "2026.12.23 19:05",
 
   weather: {
     place: "서울 구로구",
-    condition: "흐림",
+    condition: "대체로 흐림",
     icon: "☁️",
-    temp: 8,
-    high: 8,
+    temp: 6,
+    high: 9,
     low: 2,
     rain: 0,
-    humidity: 65,
+    humidity: 81,
     pm10: "보통",
     pm25: "보통",
-    observed: "15:05 기준 · 체감 7° · 바람 7km/h 남풍 · 흐림, 강수확률 0% · 미세먼지 42µg/m³(보통)·초미세먼지 28µg/m³(보통, 14시 구로구) · 내일 12.24(목) 흐림(0%, 5°/-1°)"
+    observed: "19:02 기준 · 체감 7° · 바람 4km/h 남서풍 · 대체로 흐림, 강수확률 0% · 미세먼지 33µg/m³(보통)·초미세먼지 27µg/m³(보통, 18시 구로구) · 내일 12.24(목) 흐림(0%, 5°/-1°)"
   },
 
   // start: 기준 시각(카운트다운 대상), end: 범위 일정의 끝(없으면 null)
@@ -870,6 +870,7 @@ const DATA = {
     {
       name: "결혼 준비 · 서울스냅 & 발리",
       items: [
+        { id: "wed-jeju-hall-2703", title: "2027년 3월 말 제주 웨딩홀 11곳 잔여일자 문의", sub: "12/23 유선 확인 완료 · 가능 4곳(노팅힐·이호MH·썬호텔·시리우스) 비교 PDF 전달 완료", state: "done" },
         { id: "wed-peach-draft", title: "웨딩피치 모바일 청첩장 (2710/sunghunharyn)", sub: "미결제 초안 12/23 14:00 이후 삭제 예정 · 계속 제작 시 재저장 필요", state: "wait" },
         { id: "wed-lunss-261217", title: "Lunss 맞춤 드레스 견적 (2612172806)", sub: "12/17 $485 견적 회신 · 12/21 13:17 스타일리스트 새 메시지 수신(www.lunss.com/design/2612172806) · 확인 대기", state: "wait" },
         { id: "wed-wl076", title: "Andrea & Leo WL076 직구 문의 (Moreno's Wear)", sub: "12/17 15:48 실시간 재고·한국 배송 일정 메일 발송 완료 · 회신 대기", state: "wait" },
