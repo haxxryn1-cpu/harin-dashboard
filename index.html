@@ -517,22 +517,22 @@
    DATA — 매일 아침 이 블록만 바꾸면 대시보드 전체가 갱신됩니다.
    ============================================================ */
 const DATA = {
-  updatedAt: "2026-12-24T10:10:00+09:00",
-  updatedLabel: "12.24 10:10",
-  fullLabel: "2026.12.24 10:10",
+  updatedAt: "2026-12-24T15:10:00+09:00",
+  updatedLabel: "12.24 15:10",
+  fullLabel: "2026.12.24 15:10",
 
   weather: {
     place: "서울 구로구",
-    condition: "흐림",
-    icon: "☁️",
-    temp: 1,
+    condition: "구름조금",
+    icon: "⛅",
+    temp: 5,
     high: 5,
     low: -1,
     rain: 0,
-    humidity: 81,
-    pm10: "나쁨",
+    humidity: 50,
+    pm10: "보통",
     pm25: "나쁨",
-    observed: "10:09 기준 · 체감 1° · 바람 3km/h 서풍 · 흐림, 강수확률 0% · 미세먼지 92µg/m³(나쁨)·초미세먼지 69µg/m³(나쁨, 09시 구로구) · 내일 12.25(금) 구름조금(0%, 2°/-10°)"
+    observed: "15:09 기준 · 체감 7° · 바람 3km/h 북풍 · 구름조금, 강수확률 0% · 미세먼지 78µg/m³(보통)·초미세먼지 65µg/m³(나쁨, 15시 구로구) · 내일 12.25(금) 한파 구름조금(0%, 2°/-10°)"
   },
 
   // start: 기준 시각(카운트다운 대상), end: 범위 일정의 끝(없으면 null)
@@ -640,8 +640,14 @@ const DATA = {
 
   todoGroups: [
     {
-      name: "공공기관 이벤트·공모전 (12월) · 198건 (완료 170 · 보류·미응모 28)",
+      name: "공공기관 이벤트·공모전 (12월) · 204건 (완료 176 · 보류·미응모 28)",
       items: [
+        { id: "evt-yeongju-festival-2026", title: "영주시 2026 당신의 영주 축제 취향은?", sub: "12/24 마감 · 투썸 5,000원 96명 · 발표 12/28 · 응모 완료(12/24 오후)", state: "done" },
+        { id: "evt-gpyf-sns-2026", title: "군포시청소년재단 온라인 소통채널 2차 만족도 조사", sub: "12/27 마감 · 온누리상품권 1만원 30명 · 응모 완료(12/24 오후)", state: "done" },
+        { id: "evt-uniplus-2026", title: "통일플러스센터 홈페이지 2026년도 만족도 설문조사", sub: "12/31 마감 · 스타벅스 아메리카노 50명 · 발표 1/4 · 응모 완료(12/24 오후)", state: "done" },
+        { id: "evt-mof-coastquiz-2026", title: "해양수산부 연안포털 연안상식 퀴즈 이벤트", sub: "12/28 마감 · 기프티콘 5,000원 100명 · 정답 '4번' 응모 완료(12/24 오후)", state: "done" },
+        { id: "evt-tycf-hansan-2026", title: "통영문화재단 제66회 통영한산대첩축제 시민 여론조사", sub: "12/24 마감 · 모바일 커피쿠폰 30명 · 응모 완료(12/24 오후)", state: "done" },
+        { id: "evt-moleg-law-2026", title: "법제처 2026년 알기 쉬운 입법예고 설문 조사", sub: "12/29 마감 · 커피 기프티콘 10명 · 응모 완료(12/24 오후)", state: "done" },
         { id: "evt-dongnae-lifelong-2026", title: "부산 동래구 2026 평생학습 수요조사", sub: "12/24 마감 · 커피쿠폰 300명 · 발표 1/4 예정 · 응모 완료(12/24 오전)", state: "done" },
         { id: "evt-mafra-opendata-2026", title: "농식품부·농정원 농식품 공공데이터 만족도·수요조사", sub: "12/24 마감 · 모바일 커피 쿠폰 5,000원 100명 · 응모 완료(12/24 오전)", state: "done" },
         { id: "evt-suncheon-news-2026", title: "순천시 2026년 순천소식지 만족도 설문조사", sub: "12/31 마감 · 기프티콘 1만원 50명 · 발표 1/8 · 응모 완료(12/24 오전)", state: "done" },
@@ -879,7 +885,7 @@ const DATA = {
     {
       name: "결혼 준비 · 서울스냅 & 발리",
       items: [
-        { id: "wed-jeju-hall-2703", title: "2027년 3월 말 제주 웨딩홀 11곳 잔여일자 문의", sub: "12/23 유선 확인 완료 · 가능 4곳(노팅힐·이호MH·썬호텔·시리우스) 비교 PDF 전달 완료", state: "done" },
+        { id: "wed-jeju-hall-2703", title: "2027년 3월 말 제주 웨딩홀 11곳 잔여일자 문의 (부업)", sub: "12/23 유선 확인 완료 · 가능 4곳(노팅힐·이호MH·썬호텔·시리우스) 비교 PDF 전달 완료", state: "done" },
         { id: "wed-peach-draft", title: "웨딩피치 모바일 청첩장 (2710/sunghunharyn)", sub: "미결제 초안 12/23 14:00 이후 삭제 예정 · 계속 제작 시 재저장 필요", state: "wait" },
         { id: "wed-lunss-261217", title: "Lunss 맞춤 드레스 견적 (2612172806)", sub: "12/17 $485 견적 회신 · 12/21 13:17 스타일리스트 새 메시지 수신(www.lunss.com/design/2612172806) · 확인 대기", state: "wait" },
         { id: "wed-wl076", title: "Andrea & Leo WL076 직구 문의 (Moreno's Wear)", sub: "12/17 15:48 실시간 재고·한국 배송 일정 메일 발송 완료 · 회신 대기", state: "wait" },
@@ -891,6 +897,7 @@ const DATA = {
     {
       name: "메일 · 계정",
       items: [
+        { id: "mail-naverads-leave", title: "네이버애즈 poornsorai(606949) 멤버 탈퇴", sub: "12/24 13:27 haxx**** 멤버 탈퇴 완료 확인", state: "done" },
         { id: "mail-daou-cancel", title: "다우오피스 무료 서비스 해지 (maeil.daouoffice.com)", sub: "12/15 11:17 다우기술 회신 — 금일 정상 해지 및 접속 차단 완료", state: "done" },
         { id: "card-perf", title: "12월 카드 실적 챙기기", sub: "삼성 Toss taptap S: 152,679원 인정(347,321원 부족) · 하나·비씨·KB 실적 확인 대기", state: "wait" },
         { id: "mail-storage", title: "lovely8948@gmail.com Gmail 저장공간 0%", sub: "12/21 09:59 0% 경고 재수신(0.3MB 남음) · 결제·알림 수신 막힐 수 있음 · 정리 여부 결정 대기", state: "wait" },
