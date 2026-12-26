@@ -517,22 +517,22 @@
    DATA — 매일 아침 이 블록만 바꾸면 대시보드 전체가 갱신됩니다.
    ============================================================ */
 const DATA = {
-  updatedAt: "2026-12-26T15:10:00+09:00",
-  updatedLabel: "12.26 15:10",
-  fullLabel: "2026.12.26 15:10",
+  updatedAt: "2026-12-26T19:10:00+09:00",
+  updatedLabel: "12.26 19:10",
+  fullLabel: "2026.12.26 19:10",
 
   weather: {
     place: "서울 구로구",
     condition: "대체로 맑음",
-    icon: "☀️",
-    temp: -7,
-    high: -6,
+    icon: "🌙",
+    temp: -8,
+    high: -7,
     low: -13,
     rain: 0,
-    humidity: 34,
+    humidity: 41,
     pm10: "좋음",
     pm25: "좋음",
-    observed: "15:08 기준 · 체감 -10° · 바람 15km/h 북서풍 · 대체로 맑음, 강수확률 0% · 미세먼지 19µg/m³(좋음)·초미세먼지 14µg/m³(좋음, 14시 철산동) · 내일 12.27(일) 눈(45%, -1°/-11°)"
+    observed: "19:08 기준 · 체감 -11° · 바람 9km/h 북서풍 · 대체로 맑음, 강수확률 0% · 미세먼지 14µg/m³(좋음)·초미세먼지 3µg/m³(좋음, 18시 철산동) · 내일 12.27(일) 눈(48%, 0°/-11°)"
   },
 
   // start: 기준 시각(카운트다운 대상), end: 범위 일정의 끝(없으면 null)
@@ -930,8 +930,9 @@ const DATA = {
     {
       name: "메일 · 계정",
       items: [
+        { id: "mail-google-win-login", title: "haxxryn1@gmail.com Windows 새 로그인 확인", sub: "12/26 18:03 Google 보안 알림 · OpenAI 로그인 동시 수신 · 본인 여부 확인 대기", state: "wait" },
         { id: "mail-higgsfield-cancel", title: "Higgsfield Plus 무료체험 해지 확인 완료", sub: "12/26 11:24 구독 관리 화면 직접 확인 · 자동 갱신 해지됨(12/27 Free 전환 · 추가 결제 없음)", state: "done" },
-        { id: "mail-chatgpt-end", title: "ChatGPT Plus 구독 종료 예정", sub: "12/24 16:10 안내 메일 · 12/26(UTC) 무료 플랜 전환 예정(갱신 취소 유지)", state: "done" },
+        { id: "mail-chatgpt-end", title: "ChatGPT Plus 구독 종료 완료", sub: "12/26 17:15 종료 안내 메일 수신 · 무료 플랜 전환 완료", state: "done" },
         { id: "mail-naverads-leave", title: "네이버애즈 poornsorai(606949) 멤버 탈퇴", sub: "12/24 13:27 haxx**** 멤버 탈퇴 완료 확인", state: "done" },
         { id: "mail-daou-cancel", title: "다우오피스 무료 서비스 해지 (maeil.daouoffice.com)", sub: "12/15 11:17 다우기술 회신 — 금일 정상 해지 및 접속 차단 완료", state: "done" },
         { id: "card-perf", title: "12월 카드 실적 챙기기", sub: "삼성 Toss taptap S: 152,679원 인정(347,321원 부족) · 하나·비씨·KB 실적 확인 대기", state: "wait" },
