@@ -517,22 +517,22 @@
    DATA — 매일 아침 이 블록만 바꾸면 대시보드 전체가 갱신됩니다.
    ============================================================ */
 const DATA = {
-  updatedAt: "2026-12-28T15:15:00+09:00",
-  updatedLabel: "12.28 15:15",
-  fullLabel: "2026.12.28 15:15",
+  updatedAt: "2026-12-28T19:15:00+09:00",
+  updatedLabel: "12.28 19:15",
+  fullLabel: "2026.12.28 19:15",
 
   weather: {
     place: "서울 구로구",
-    condition: "맑음",
-    icon: "☀️",
-    temp: 2,
-    high: 2,
-    low: -2,
+    condition: "구름많음",
+    icon: "☁️",
+    temp: 0,
+    high: 4,
+    low: -3,
     rain: 0,
-    humidity: 43,
+    humidity: 63,
     pm10: "좋음",
     pm25: "좋음",
-    observed: "15:10 기준 · 체감 5° · 바람 6km/h 북서풍 · 맑음(저녁 구름많음, 강수 0%) · 미세먼지 29µg/m³(좋음)·초미세먼지 15µg/m³(좋음, 14시 철산동) · 내일 12.29(화) 맑음(1°/-5°)"
+    observed: "19:10 기준 · 체감 0° · 바람 4km/h 서풍 · 구름많음(밤 맑음, 강수 0%) · 미세먼지 30µg/m³(좋음)·초미세먼지 5µg/m³(좋음, 18시 철산동) · 내일 12.29(화) 대체로 맑음(2°/-5°)"
   },
 
   // start: 기준 시각(카운트다운 대상), end: 범위 일정의 끝(없으면 null)
@@ -923,7 +923,9 @@ const DATA = {
     {
       name: "이직 준비",
       items: [
-        { id: "job-weolbu-2026", title: "월급쟁이부자들 [Content Marketer(SNS)]", sub: "12/28 14:21 지원 완료 · 14:31 나인하이어 서류 검토 단계 안내 수신 (결과 대기)", state: "wait" },
+        { id: "job-weolbu-2026", title: "월급쟁이부자들 [Content Marketer(SNS)]", sub: "12/28 17:27 서류 합격! 10~15분 전화 인터뷰 일정 조율 회신 필요 (월~금 10~18시 중 가능 시간대 회신)", state: "wait" },
+        { id: "job-travelclub-2026", title: "(주)여행자클럽", sub: "12/28 15:32 잡코리아 지원 완료 · 16:27 이력서 열람 (결과 대기)", state: "wait" },
+        { id: "job-jejudotcom-2026", title: "㈜제주도닷컴", sub: "12/28 15:27 잡코리아 지원 완료 (결과 대기)", state: "wait" },
         { id: "job-unicornvine-2026", title: "유니콘바인㈜", sub: "12/28 14:29 잡코리아 지원 완료 (결과 대기)", state: "wait" },
         { id: "job-kocca-mutual-2026", title: "한국콘텐츠공제조합", sub: "12/28 14:13 인크루트 지원 완료 (결과 대기)", state: "wait" },
         { id: "job-danbi-2026", title: "(주)단비교육 [캐츠잉글리시] 온라인 마케터", sub: "12/28 12:37 그리팅 입사지원 완료 (결과 대기)", state: "wait" },
@@ -937,7 +939,8 @@ const DATA = {
         { id: "job-piehealthcare", title: "㈜파이헬스케어(Pie Healthcare)", sub: "12/22 16:17 지원 · 12/28 10:25 잡코리아 서류 불합격 발표 수신", state: "done" },
         { id: "job-ybrands", title: "㈜와이브랜즈", sub: "12/22 16:24 잡코리아 지원 완료 · 12/23 09:20 이력서 열람 (결과 대기)", state: "wait" },
         { id: "job-petfriends", title: "(주)펫프렌즈 [콘텐츠 마케터]", sub: "12/22 15:59 리멤버 지원 완료 (결과 대기)", state: "wait" },
-        { id: "job-lalasweet", title: "라라스윗 ((주) 오디너리) [콘텐츠 마케터]", sub: "12/22 11:05 입사지원 완료 (결과 대기)", state: "wait" },
+        { id: "job-teamelysium-2026", title: "팀엘리시움 [콘텐츠 마케터]", sub: "12/22 12:33 이메일 지원 · 12/28 17:40 서류 불합격 회신 수신", state: "done" },
+        { id: "job-lalasweet", title: "라라스윗 ((주) 오디너리) [콘텐츠 마케터]", sub: "12/22 11:05 지원 · 12/28 16:00 그리팅 서류 불합격 안내 수신", state: "done" },
         { id: "job-ifamilysc", title: "아이패밀리SC [누즈팀 비주얼 콘텐츠 마케터]", sub: "12/22 지원 · 12/28 09:35 서류 불합격 안내 수신", state: "done" },
         { id: "job-kait-exam", title: "검색광고마케터 1급 (제2604회)", sub: "12/19 (토) 13:30 시험 · 전날 응시 포기 의사(미응시) · 2027.1월 AI광고마케팅전문가로 개편", state: "done" },
         { id: "job-honeymoon", title: "허니문리조트 [브랜딩 콘텐츠 마케터]", sub: "12/16 면접 취소 — 회사 사정(12/14 11:53 유대현 실장 문자) · 반차도 취소", state: "done" },
