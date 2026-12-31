@@ -517,22 +517,22 @@
    DATA — 매일 아침 이 블록만 바꾸면 대시보드 전체가 갱신됩니다.
    ============================================================ */
 const DATA = {
-  updatedAt: "2026-12-31T10:08:00+09:00",
-  updatedLabel: "12.31 10:08",
-  fullLabel: "2026.12.31 10:08",
+  updatedAt: "2026-12-31T15:08:00+09:00",
+  updatedLabel: "12.31 15:08",
+  fullLabel: "2026.12.31 15:08",
 
   weather: {
     place: "서울 구로구",
-    condition: "구름 많음",
-    icon: "⛅",
-    temp: 1,
+    condition: "눈",
+    icon: "🌨️",
+    temp: 2,
     high: 3,
     low: -8,
-    rain: 71,
-    humidity: 71,
+    rain: 66,
+    humidity: 82,
     pm10: "보통",
     pm25: "보통",
-    observed: "10:05 기준 · 체감 2° · 바람 2km/h 북동풍 · 구름 많음(14~16시 눈 확률 최대 57%) · 미세먼지 39µg/m³(보통)·초미세먼지 26µg/m³(보통, 09시 철산동) · 내일 1.1(금) 대체로 맑음(-5°/-13°)"
+    observed: "15:06 기준 · 체감 1° · 바람 7km/h 북서풍 · 눈(15시 66%·16시 58%, 18시 이후 그침) · 미세먼지 48µg/m³(보통)·초미세먼지 32µg/m³(보통, 14시 철산동) · 내일 1.1(금) 대체로 맑음(-5°/-13°)"
   },
 
   // start: 기준 시각(카운트다운 대상), end: 범위 일정의 끝(없으면 null)
@@ -649,8 +649,11 @@ const DATA = {
 
   todoGroups: [
     {
-      name: "공공기관 이벤트·공모전 (12월) · 298건 (완료 237 · 보류·미응모 61)",
+      name: "공공기관 이벤트·공모전 (12월) · 301건 (완료 240 · 보류·미응모 61)",
       items: [
+        { id: "evt-kvic-survey-2701", title: "한국벤처투자(KVIC) 1월 기관 만족도 조사", sub: "1/10 마감 · 네이버페이 3천원권 30명 · 발표 1/12 · 응답 제출 완료(12/31 13시)", state: "done" },
+        { id: "evt-ictr-report-2612", title: "인천교통공사 2026년 Highlight Report 의견 조사", sub: "1/3 마감 · 스타벅스 1만원권 10명 · 발표 1/6 · 응답 제출 완료(12/31 13시)", state: "done" },
+        { id: "evt-khnmc-foryou165", title: "강동경희대학교병원 《FOR YOU+》 겨울호(vol.165) 퀴즈", sub: "1/31 마감 · 커피 기프티콘 10명 · 발표 2/8 · 정답 제출 완료(12/31 13시)", state: "done" },
         { id: "evt-gangwon-gamble-quiz-2612", title: "강원교육청·경찰청 청소년 도박 예방 웹드라마 퀴즈", sub: "1/3 마감 · 네이버페이 1만원권 100명 · 정답 제출 완료(12/31 09시)", state: "done" },
         { id: "evt-postnews-2612-quiz", title: "우정사업본부 《우체국과 사람들》 12월호 알쏭달쏭퀴즈", sub: "12/31 마감 · 커피 모바일상품권 15명 · 정답·독자 의견 제출 완료(12/31 09시)", state: "done" },
         { id: "evt-busan-gangseo-gubo-2612", title: "부산 강서구 강서구보 2026.12월호 퀴즈", sub: "1/10 마감 · 모바일 상품권 2만원권 10명 · 정답 '스마트' 응모 완료(12/31 06시)", state: "done" },
@@ -970,6 +973,8 @@ const DATA = {
     {
       name: "이직 준비",
       items: [
+        { id: "job-towmento-2026", title: "투멘토잉글리쉬 [포지션 제안]", sub: "12/31 14:01 잡코리아 제안 수신 · 온라인 영어회화 플랫폼 운영·홍보마케팅(재택 O·부업 O) · ~27.01.02 유효", state: "wait" },
+        { id: "job-voithru-2026", title: "(주)보이스루 [콘텐츠 마케터(Contents Marketer)]", sub: "정규직(경력 2년↑)·채용 시 마감 · 1/4(월) 10:00 지원 가능 여부 재확인 알림 등록", state: "wait" },
         { id: "job-weavers-2026", title: "(주)위버스마인드 [비아지오 브랜드마케터]", sub: "12/29 11:52 그리팅 입사지원 완료 (결과 대기)", state: "wait" },
         { id: "job-address8-2026", title: "어드레스8(어반드레스) [브랜드 콘텐츠 마케터 PR & SNS]", sub: "12/29 11:39 잡코리아 입사지원 완료 (결과 대기)", state: "wait" },
         { id: "job-weolbu-2026", title: "월급쟁이부자들 [Content Marketer(SNS)]", sub: "12/28 17:27 서류 합격 · 12/30 09:58 전화 인터뷰 일정 선택 리마인드 수신 (월~금 10~18시 중 가능 시간대 회신 필요)", state: "wait" },
@@ -984,7 +989,7 @@ const DATA = {
         { id: "job-eternal-2026", title: "이터널그룹(루에브르 뷰티) [코스메틱 브랜드 마케터]", sub: "12/27 신규 추천 · 채용 시 마감 · 성동구·2년 이하 가능 · 지원 여부 결정", state: "" },
         { id: "job-descente-2026", title: "데상트코리아 [계약] 데상트 브랜드 마케팅 담당", sub: "12/25 신규 추천 · ~1/17 마감 · 6개월 계약직 · 지원 여부 결정", state: "" },
         { id: "job-teamluren", title: "Team Luren [브랜드 콘텐츠 마케터]", sub: "12/22 10:50 하린님 회신 → 18:29 대표 '지금 가능할까요?' 답장 수신 · 통화 회신 필요", state: "wait" },
-        { id: "job-likelion", title: "멋쟁이사자처럼 [콘텐츠 마케터 (1년차 이상)]", sub: "12/23 11:33 그리팅 지원 완료 (결과 대기)", state: "wait" },
+        { id: "job-likelion", title: "멋쟁이사자처럼 [콘텐츠 마케터 (1년차 이상)]", sub: "12/23 11:33 그리팅 지원 · 12/31 14:00 서류 불합격 안내 수신", state: "done" },
         { id: "job-piehealthcare", title: "㈜파이헬스케어(Pie Healthcare)", sub: "12/22 16:17 지원 · 12/28 10:25 잡코리아 서류 불합격 발표 수신", state: "done" },
         { id: "job-ybrands", title: "㈜와이브랜즈", sub: "12/22 16:24 잡코리아 지원 완료 · 12/23 09:20 이력서 열람 (결과 대기)", state: "wait" },
         { id: "job-petfriends", title: "(주)펫프렌즈 [콘텐츠 마케터]", sub: "12/22 15:59 리멤버 지원 완료 (결과 대기)", state: "wait" },
@@ -1004,7 +1009,7 @@ const DATA = {
       items: [
         { id: "wed-jeju-hall-2703", title: "2027년 3월 말 제주 웨딩홀 11곳 잔여일자 문의 (부업)", sub: "12/23 유선 확인 완료 · 가능 4곳(노팅힐·이호MH·썬호텔·시리우스) 비교 PDF 전달 완료", state: "done" },
         { id: "wed-peach-draft", title: "웨딩피치 모바일 청첩장 (2710/sunghunharyn)", sub: "미결제 초안 12/23 14:00 이후 삭제 예정 · 계속 제작 시 재저장 필요", state: "wait" },
-        { id: "wed-lunss-261217", title: "Lunss 맞춤 드레스 견적 (2612172806)", sub: "12/17 $485 견적 회신 · 12/21 13:17 스타일리스트 새 메시지 수신(www.lunss.com/design/2612172806) · 확인 대기", state: "wait" },
+        { id: "wed-lunss-261217", title: "Lunss 맞춤 드레스 견적 (2612172806)", sub: "12/17 $485 견적 회신 · 12/31 13:20 견적 3일 후 만료 안내 수신(www.lunss.com/design/2612172806) · 진행 여부 결정 필요", state: "wait" },
         { id: "wed-wl076", title: "Andrea & Leo WL076 직구 문의 (Moreno's Wear)", sub: "12/17 15:48 실시간 재고·한국 배송 일정 메일 발송 완료 · 회신 대기", state: "wait" },
         { id: "wed-snap", title: "서울스냅 당첨 · 당일 헤메 알아보기", sub: "마포 2인 20만원 이하 4곳 추천 (모즈 16만·바이블리 16.5만 등) · 선택 대기", state: "wait" },
         { id: "wed-dress", title: "제주 본식드레스 피팅 (러브지 · 캄포데)", sub: "12.12 14:00~17:00 일정 종료 · 업체·견적 정리 필요", state: "wait" },
