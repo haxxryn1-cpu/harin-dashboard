@@ -237,7 +237,46 @@
 
   /* ── 오늘 챙길 일 ── */
   .todo{padding:6px 0}
-  .todo .group{padding:12px 16px 2px;font-size:11px;letter-spacing:.1em;color:var(--muted);font-weight:700}
+  .todo-bar{
+    display:flex;gap:6px;flex-wrap:wrap;
+    padding:8px 14px 10px;
+    border-bottom:1px solid var(--line);
+    align-items:center;
+  }
+  .todo-chip{
+    appearance:none;border:1px solid var(--line);
+    background:var(--card-2);color:var(--muted);
+    font-family:inherit;font-size:11.5px;font-weight:700;
+    padding:6px 10px;border-radius:999px;cursor:pointer;
+    display:inline-flex;align-items:center;gap:4px;
+    transition:.15s ease;
+  }
+  .todo-chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .todo-chip .cnt{font-size:10.5px;opacity:.85}
+  .todo-all-btn{
+    margin-left:auto;appearance:none;border:0;background:transparent;
+    color:var(--muted);font-family:inherit;font-size:11px;font-weight:700;
+    padding:6px 4px;cursor:pointer;
+  }
+  .todo-grp{border-top:1px solid var(--line)}
+  .todo-grp:first-of-type{border-top:0}
+  .todo .group{
+    width:100%;appearance:none;border:0;background:transparent;
+    text-align:left;cursor:pointer;
+    padding:12px 14px;
+    display:flex;align-items:center;gap:8px;justify-content:space-between;
+    font-family:inherit;font-size:12px;letter-spacing:.02em;color:var(--ink);font-weight:700;
+  }
+  .todo .group .g-name{min-width:0;flex:1;line-height:1.35}
+  .todo .group .g-meta{flex:0 0 auto;font-size:10.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+  .todo .group .g-chev{
+    flex:0 0 auto;width:16px;height:16px;color:var(--muted);
+    transition:transform .18s ease;display:inline-flex;align-items:center;justify-content:center;
+  }
+  .todo-grp.open .group .g-chev{transform:rotate(180deg)}
+  .todo-grp-body{display:none;border-top:1px solid var(--line)}
+  .todo-grp.open .todo-grp-body{display:block}
+  .todo-empty{padding:16px;text-align:center;font-size:12px;color:var(--muted)}
   .task{
     display:flex;gap:11px;align-items:flex-start;
     padding:11px 16px;
@@ -269,6 +308,9 @@
   .pill.today{background:var(--accent-soft);color:var(--accent)}
   .pill.done{background:var(--mint-soft);color:var(--mint)}
   .pill.wait{background:var(--line);color:var(--muted)}
+  .pill.hold{background:#FFF3D6;color:#9A6700}
+  .pill.todo{background:var(--rose-soft);color:var(--rose)}
+  .pill.btn-state{border:0;font-family:inherit;cursor:pointer;min-height:24px}
 
   /* ── 2단 카드 ── */
   .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -1153,39 +1195,151 @@ function renderEvents() {
   `;
 }
 
-/* ── 투두 ── */
+/* ── 투두 (그룹 접기·펼치기 + 상태 묶어 보기) ── */
+function getTodoStatus(it, savedDone, savedStatus) {
+  if (savedStatus[it.id]) return savedStatus[it.id];
+  if (savedDone[it.id] !== undefined) return savedDone[it.id] ? "done" : "todo";
+  if (it.state === "done") return "done";
+  const text = `${it.title || ""} ${it.sub || ""}`;
+  if (text.includes("보류") || text.includes("미응모")) return "hold";
+  if (it.state === "wait") return "todo";
+  return "todo";
+}
+
 function renderTodos() {
   const box = $("todoList");
-  const saved = JSON.parse(localStorage.getItem("harin.todo") || "{}");
-  let html = "";
-  DATA.todoGroups.forEach((g) => {
-    html += `<div class="group">${g.name}</div>`;
-    g.items.forEach((it) => {
-      const done = saved[it.id] !== undefined ? saved[it.id] : it.state === "done";
-      const pill = it.state === "today" ? `<span class="pill today">오늘 마감</span>`
-        : it.state === "wait" ? `<span class="pill wait">진행 중</span>`
-        : done ? `<span class="pill done">완료</span>` : "";
-      html += `
-        <div class="task ${done ? "on" : ""}" data-id="${it.id}">
-          <span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.4 6.3 11.6 13 4.8"/></svg></span>
-          <span class="body">
-            <span class="tt">${it.title}</span>
-            <span class="ss">${it.sub}</span>
-          </span>
-          ${pill}
-        </div>`;
+  const savedDone = JSON.parse(localStorage.getItem("harin.todo") || "{}");
+  const savedStatus = JSON.parse(localStorage.getItem("harin.todoStatus") || "{}");
+  const savedOpen = JSON.parse(localStorage.getItem("harin.todoOpen") || "{}");
+  const filter = localStorage.getItem("harin.todoFilter") || "all";
+
+  const totals = { all: 0, todo: 0, hold: 0, done: 0 };
+  const grpData = DATA.todoGroups.map((g, gi) => {
+    const counts = { todo: 0, hold: 0, done: 0 };
+    const enriched = g.items.map((it) => {
+      const st = getTodoStatus(it, savedDone, savedStatus);
+      counts[st] = (counts[st] || 0) + 1;
+      totals[st] = (totals[st] || 0) + 1;
+      totals.all += 1;
+      return { it, st };
     });
+    const isEventLong = (g.name || "").includes("공공기관 이벤트") && g.items.length > 8;
+    const defaultOpen = !isEventLong;
+    const open = savedOpen[gi] !== undefined ? savedOpen[gi] : defaultOpen;
+    return { g, gi, counts, enriched, open };
   });
+
+  const allOpen = grpData.every((d) => d.open);
+  const chip = (key, label) =>
+    `<button type="button" class="todo-chip ${filter === key ? "active" : ""}" data-filter="${key}">${label} <span class="cnt">${totals[key]}</span></button>`;
+
+  let html = `
+    <div class="todo-bar">
+      ${chip("all", "전체")}
+      ${chip("todo", "대기")}
+      ${chip("hold", "보류")}
+      ${chip("done", "완료")}
+      <button type="button" class="todo-all-btn" id="todoToggleAll">${allOpen ? "모두 접기" : "모두 펼치기"}</button>
+    </div>`;
+
+  let shownGroups = 0;
+  grpData.forEach(({ g, gi, counts, enriched, open }) => {
+    const visible = filter === "all" ? enriched : enriched.filter((x) => x.st === filter);
+    if (filter !== "all" && visible.length === 0) return;
+    shownGroups += 1;
+
+    const metaParts = [];
+    if (counts.todo) metaParts.push(`대기 ${counts.todo}`);
+    if (counts.hold) metaParts.push(`보류 ${counts.hold}`);
+    if (counts.done) metaParts.push(`완료 ${counts.done}`);
+
+    html += `
+      <div class="todo-grp ${open || filter !== "all" ? "open" : ""}" data-gi="${gi}">
+        <button type="button" class="group" data-gi="${gi}">
+          <span class="g-name">${g.name}</span>
+          <span class="g-meta">${metaParts.join(" · ")}</span>
+          <span class="g-chev">▾</span>
+        </button>
+        <div class="todo-grp-body">`;
+
+    visible.forEach(({ it, st }) => {
+      const done = st === "done";
+      const pillLabel = st === "done" ? "완료" : st === "hold" ? "보류" : it.state === "today" ? "오늘 마감" : it.state === "wait" ? "진행 중" : "대기";
+      const pillCls = st === "done" ? "done" : st === "hold" ? "hold" : it.state === "today" ? "today" : it.state === "wait" ? "wait" : "todo";
+      html += `
+          <div class="task ${done ? "on" : ""}" data-id="${it.id}" data-st="${st}">
+            <span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.4 6.3 11.6 13 4.8"/></svg></span>
+            <span class="body">
+              <span class="tt">${it.title}</span>
+              <span class="ss">${it.sub}</span>
+            </span>
+            <button type="button" class="pill btn-state ${pillCls}" data-id="${it.id}" title="눌러서 대기→보류→완료 전환">${pillLabel}</button>
+          </div>`;
+    });
+
+    html += `</div></div>`;
+  });
+
+  if (shownGroups === 0) {
+    html += `<div class="todo-empty">이 상태에 해당하는 항목이 없어요.</div>`;
+  }
+
   box.innerHTML = html;
 
+  box.querySelectorAll(".todo-chip").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      localStorage.setItem("harin.todoFilter", btn.dataset.filter);
+      renderTodos();
+    });
+  });
+
+  const toggleAllBtn = $("todoToggleAll");
+  if (toggleAllBtn) {
+    toggleAllBtn.addEventListener("click", () => {
+      const next = !allOpen;
+      grpData.forEach(({ gi }) => { savedOpen[gi] = next; });
+      localStorage.setItem("harin.todoOpen", JSON.stringify(savedOpen));
+      renderTodos();
+    });
+  }
+
+  box.querySelectorAll(".todo .group").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const gi = Number(btn.dataset.gi);
+      const grpEl = btn.closest(".todo-grp");
+      const nowOpen = grpEl.classList.toggle("open");
+      savedOpen[gi] = nowOpen;
+      localStorage.setItem("harin.todoOpen", JSON.stringify(savedOpen));
+    });
+  });
+
+  // 상태 배지 클릭: 대기 → 보류 → 완료 순환
+  const cycleOrder = ["todo", "hold", "done"];
+  box.querySelectorAll(".pill.btn-state").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const id = btn.dataset.id;
+      const cur = btn.closest(".task").dataset.st || "todo";
+      const next = cycleOrder[(cycleOrder.indexOf(cur) + 1) % cycleOrder.length];
+      savedStatus[id] = next;
+      savedDone[id] = next === "done";
+      localStorage.setItem("harin.todoStatus", JSON.stringify(savedStatus));
+      localStorage.setItem("harin.todo", JSON.stringify(savedDone));
+      renderTodos();
+    });
+  });
+
+  // 행 클릭: 완료 토글 (기존 동작 유지)
   box.querySelectorAll(".task").forEach((el) => {
     el.addEventListener("click", () => {
       const id = el.dataset.id;
-      const on = el.classList.toggle("on");
-      saved[id] = on;
-      localStorage.setItem("harin.todo", JSON.stringify(saved));
-      const pill = el.querySelector(".pill");
-      if (pill && pill.classList.contains("done")) pill.style.display = on ? "" : "none";
+      const cur = el.dataset.st || "todo";
+      const next = cur === "done" ? "todo" : "done";
+      savedStatus[id] = next;
+      savedDone[id] = next === "done";
+      localStorage.setItem("harin.todoStatus", JSON.stringify(savedStatus));
+      localStorage.setItem("harin.todo", JSON.stringify(savedDone));
+      renderTodos();
     });
   });
 }
