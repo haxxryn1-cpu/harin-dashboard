@@ -345,7 +345,39 @@ body { padding: 16px 14px calc(28px + env(safe-area-inset-bottom)); }
 .item-tile.status-out { border-color: var(--out-ink); background: var(--out-bg); opacity: 0.84; }
 
 .item-emoji { font-size: 1.65rem; line-height: 1.1; }
-.item-name { font-size: 0.86rem; font-weight: 700; word-break: keep-all; }
+.item-name { font-size: 0.86rem; font-weight: 700; word-break: keep-all; cursor: text; border-bottom: 1px dashed transparent; }
+.item-name:active { border-bottom-color: var(--accent); }
+.item-edit {
+  position: absolute; top: 4px; left: 4px; width: 24px; height: 24px;
+  border: 0; border-radius: 999px; background: transparent; color: var(--ink-muted);
+  font-size: 0.78rem; line-height: 1; display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; padding: 0;
+}
+.item-edit:active { background: var(--accent-soft); color: var(--accent); }
+.edit-backdrop {
+  position: fixed; inset: 0; background: rgba(20, 30, 32, 0.45);
+  display: none; align-items: center; justify-content: center; padding: 18px; z-index: 60;
+}
+.edit-backdrop.open { display: flex; }
+.edit-modal {
+  width: 100%; max-width: 360px; background: var(--fridge-shell);
+  border: 2px solid var(--fridge-edge); border-radius: 22px; padding: 18px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28); display: flex; flex-direction: column; gap: 12px;
+}
+.edit-modal-title { margin: 0; font-family: "Jua", "Pretendard", sans-serif; font-size: 1.15rem; font-weight: 400; }
+.edit-modal-input {
+  width: 100%; min-height: 46px; padding: 0 14px; border-radius: 12px;
+  border: 1.5px solid var(--border); background: var(--surface); color: var(--ink);
+  font-size: 1rem; font-family: inherit;
+}
+.edit-modal-input:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+.edit-modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.edit-btn-cancel, .edit-btn-save {
+  appearance: none; min-height: 44px; border-radius: 12px;
+  font-size: 0.95rem; font-weight: 700; cursor: pointer; border: 1.5px solid var(--border);
+}
+.edit-btn-cancel { background: var(--surface-soft); color: var(--ink-sub); }
+.edit-btn-save { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .item-status-pill { font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
 .status-ok .item-status-pill { background: var(--ok-bg); color: var(--ok-ink); }
 .status-low .item-status-pill { background: rgba(255,255,255,0.75); color: var(--low-ink); }
@@ -627,6 +659,17 @@ body { padding: 16px 14px calc(28px + env(safe-area-inset-bottom)); }
   </section>
 </div>
 
+<div class="edit-backdrop" id="edit-backdrop" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+  <div class="edit-modal">
+    <h3 class="edit-modal-title" id="edit-modal-title">재료 이름 수정</h3>
+    <input type="text" class="edit-modal-input" id="edit-name-input" placeholder="예: 냉동 만두, 소불고기 등" maxlength="40">
+    <div class="edit-modal-actions">
+      <button type="button" class="edit-btn-cancel" id="edit-cancel-btn">취소</button>
+      <button type="button" class="edit-btn-save" id="edit-save-btn">저장</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -711,8 +754,49 @@ body { padding: 16px 14px calc(28px + env(safe-area-inset-bottom)); }
   }
   function getAllFridgeItems() {
     const hidden = new Set(loadHiddenDefaults());
-    return DEFAULT_ITEMS.filter(it => !hidden.has(it.id)).concat(loadCustomItems());
+    return DEFAULT_ITEMS.filter(it => !hidden.has(it.id)).concat(loadCustomItems()).map(it => {
+      const renamed = lsGet("fridge_name:" + it.id, "");
+      return renamed ? Object.assign({}, it, { name: renamed }) : it;
+    });
   }
+  let editingItem = null;
+  function openEditModal(item) {
+    editingItem = item;
+    const backdrop = document.getElementById("edit-backdrop");
+    const input = document.getElementById("edit-name-input");
+    input.value = item.name || "";
+    backdrop.classList.add("open");
+    setTimeout(() => { input.focus(); input.select(); }, 30);
+  }
+  function closeEditModal() {
+    editingItem = null;
+    document.getElementById("edit-backdrop").classList.remove("open");
+  }
+  function saveEditName() {
+    if (!editingItem) return;
+    const val = document.getElementById("edit-name-input").value.trim();
+    if (!val) { closeEditModal(); return; }
+    lsSet("fridge_name:" + editingItem.id, val);
+    const custom = loadCustomItems();
+    const idx = custom.findIndex(c => c.id === editingItem.id);
+    if (idx >= 0) {
+      custom[idx].name = val;
+      lsSet("fridge_custom_items", JSON.stringify(custom));
+    }
+    closeEditModal();
+    renderFridge();
+    renderShop();
+    showToast("이름 수정 완료: " + val);
+  }
+  document.getElementById("edit-cancel-btn").addEventListener("click", closeEditModal);
+  document.getElementById("edit-save-btn").addEventListener("click", saveEditName);
+  document.getElementById("edit-backdrop").addEventListener("click", (e) => {
+    if (e.target.id === "edit-backdrop") closeEditModal();
+  });
+  document.getElementById("edit-name-input").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { e.preventDefault(); saveEditName(); }
+    if (e.key === "Escape") closeEditModal();
+  });
   function getItemStatus(id) {
     const found = DEFAULT_ITEMS.find(d => d.id === id);
     const fb = (found && found.defaultStatus) || "ok";
@@ -758,12 +842,18 @@ body { padding: 16px 14px calc(28px + env(safe-area-inset-bottom)); }
             lsSet("fridge_custom_items", JSON.stringify(loadCustomItems().filter(c => c.id !== it.id)));
           }
           lsRemove("fridge_status:" + it.id);
+          lsRemove("fridge_name:" + it.id);
           renderFridge(); renderShop();
         });
+        const editBtn = document.createElement("button");
+        editBtn.type = "button"; editBtn.className = "item-edit"; editBtn.textContent = "✎";
+        editBtn.setAttribute("aria-label", it.name + " 이름 수정");
+        editBtn.addEventListener("click", (e) => { e.stopPropagation(); openEditModal(it); });
         const em = document.createElement("div"); em.className = "item-emoji"; em.textContent = it.emoji || "🥫";
         const nm = document.createElement("div"); nm.className = "item-name"; nm.textContent = it.name;
+        nm.addEventListener("click", (e) => { e.stopPropagation(); openEditModal(it); });
         const pill = document.createElement("div"); pill.className = "item-status-pill"; pill.textContent = STATUS_LABEL[st];
-        tile.append(del, em, nm, pill);
+        tile.append(editBtn, del, em, nm, pill);
         tile.addEventListener("click", () => {
           const cur = getItemStatus(it.id);
           const next = STATUS_ORDER[(STATUS_ORDER.indexOf(cur) + 1) % STATUS_ORDER.length];
