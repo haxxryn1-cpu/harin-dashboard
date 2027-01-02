@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>하린의 결혼 준비</title><link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#FBF6F2"><meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{--bg:#FBF6F2;--card:#fff;--ink:#3d2c33;--muted:#9a7f8a;--rose:#e58aa5;--line:#f3dde4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,'Apple SD Gothic Neo',sans-serif;padding:20px 16px 40px;max-width:560px;margin-inline:auto}
+h1{font-size:24px;margin:4px 0}.sub{color:var(--muted);font-size:13px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 4px 18px rgba(229,138,165,.08)}
+.card h2{font-size:16px;margin:0 0 12px}.dday{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px dashed var(--line)}
+.dday:first-of-type{border-top:0}.dday b{color:var(--rose);font-size:20px}.small{color:var(--muted);font-size:12px}
+.row{display:flex;justify-content:space-between;padding:7px 0}.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--rose)}
+label{display:flex;gap:10px;padding:9px 0;border-top:1px dashed var(--line);cursor:pointer}label:first-of-type{border-top:0}
+input{accent-color:var(--rose);width:18px;height:18px}input:checked+span{text-decoration:line-through;color:var(--muted)}
+a{color:var(--rose)}
+</style></head><body>
+<h1>🤍 하린의 결혼 준비</h1><div class="sub" id="updated"></div>
+<section class="card"><h2>큰 일정</h2><div id="events"></div></section>
+<section class="card"><h2>예산</h2><div id="budget"></div></section>
+<section class="card"><h2>아직 고르는 중</h2><div id="todos"></div></section>
+<section class="card"><h2>체험단·협찬</h2><div id="sponsors"></div></section>
+<script>
+const DATA={
+ updatedLabel:"2027-01-02 기준 · Muse 결혼 준비 공간과 동기화",
+ events:[
+  {title:"서울스냅 촬영",date:"2027-04-09",memo:"아몬드 · 에프텀 · 모즈 · 로에나 · 임쏘룸 · 모넬리 + 조화 부케"},
+  {title:"제주스냅 촬영",date:"2027-05-04",memo:"여린스냅 · 니브 · 칸테일러 · 가림쌤 · 촬영부케 미정"},
+  {title:"본식",date:"2027-10-30",memo:"제주 애월 다인오세아노 · 뒤풀이 다인 라이브 가든"}],
+ budget:{total:28010000,paid:7490500,items:15,payments:23,
+  next:[["2027-04-09","서울 촬영 헤메 잔금",180000],["2027-05-04","제주 촬영일 합계",840000],["2027-09-30","본식 드레스 잔금",1070000]]},
+ todos:["블랙드레스 구매 (동작대교·밤바다, 촬영 한 달 전)","니브 두 번째 드레스 정하기","서울 조화 부케 타오바오 구매 (한 달 전)","제주 촬영부케 정하기","청첩장·모바일 청첩장","본식 부케","답례품","혼주한복·혼주정장"],
+ sponsors:[
+  {title:"세레모 체험단 (청첩장·식전영상·혼주한복)",memo:"2027-01-04 오픈 · 01-10 신청 마감",url:"https://www.threads.com/@ceremo.official/post/DhjPZjBGGq-"},
+  {title:"여니짱 웨딩 협찬 모음",memo:"서울 12건 · 제주 5건",url:"https://www.threads.com/@yeoni_jjang_/post/DhhtSLXnz4b"}]
+};
+const won=n=>n.toLocaleString()+"원";
+document.getElementById("updated").textContent=DATA.updatedLabel;
+document.getElementById("events").innerHTML=DATA.events.map(e=>{
+ const d=Math.ceil((new Date(e.date+"T00:00:00+09:00")-new Date())/864e5);
+ return `<div class="dday"><div>${e.title}<div class="small">${e.date} · ${e.memo}</div></div><b>${d>0?"D-"+d:d===0?"D-Day":"종료"}</b></div>`}).join("");
+const b=DATA.budget,pct=Math.round(b.paid/b.total*100);
+document.getElementById("budget").innerHTML=
+ `<div class="row"><span>총 계약액 (항목 ${b.items}개 · 납부 ${b.payments}건)</span><b>${won(b.total)}</b></div>
+  <div class="bar"><i style="width:${pct}%"></i></div>
+  <div class="row"><span>지출 완료 ${pct}%</span><span>${won(b.paid)}</span></div>
+  <div class="row"><span>지출 예정</span><span>${won(b.total-b.paid)}</span></div>`+
+ b.next.map(n=>`<div class="row"><span class="small">다음 납부 ${n[0]} ${n[1]}</span><span>${won(n[2])}</span></div>`).join("");
+const saved=JSON.parse(localStorage.getItem("wedding-todos")||"{}");
+document.getElementById("todos").innerHTML=DATA.todos.map((t,i)=>
+ `<label><input type="checkbox" data-i="${i}" ${saved[i]?"checked":""}><span>${t}</span></label>`).join("");
+document.querySelectorAll("#todos input").forEach(c=>c.onchange=()=>{saved[c.dataset.i]=c.checked;localStorage.setItem("wedding-todos",JSON.stringify(saved))});
+document.getElementById("sponsors").innerHTML=DATA.sponsors.map(s=>
+ `<div class="row"><span><a href="${s.url}">${s.title}</a><div class="small">${s.memo}</div></span></div>`).join("");
+</script></body></html>
