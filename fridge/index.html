@@ -525,7 +525,7 @@ body { padding: 16px 14px calc(28px + env(safe-area-inset-bottom)); }
   </header>
 
   <div class="notice-bar">
-    <strong>💡 안내:</strong> 12/21 기준 임시 재료만 들어 있어요. 집 도착해서 피클에 사진이나 재료 알려주시면 여기랑 미니앱 둘 다 업데이트해 둘게요!
+    <strong>🧊 1/2 사진 반영 완료:</strong> 보내주신 냉동·냉장·양념대·상부장 사진 5장 기준이에요. <em>확인·추정</em> 항목은 피클에 알려주시면 바로 고쳐드릴게요!
   </div>
 
   <nav class="tabs" role="tablist" aria-label="보드 전환">
@@ -636,10 +636,48 @@ body { padding: 16px 14px calc(28px + env(safe-area-inset-bottom)); }
   const EMOJI_CHOICES = ["🥬", "🧅", "🧄", "🥕", "🥩", "🍗", "🐟", "🥚", "🥛", "🧀", "🥟", "🍜", "🍚", "🥫", "🫙", "🍎"];
 
   const DEFAULT_ITEMS = [
-    { id: "egg", name: "계란", emoji: "🥚", zone: "fridge" },
-    { id: "tuna", name: "참치캔", emoji: "🐟", zone: "pantry" },
-    { id: "spam", name: "스팸", emoji: "🥫", zone: "pantry" },
-    { id: "sauce", name: "기본 양념", emoji: "🫙", zone: "pantry" }
+    // 냉동실
+    { id: "fz-redmeat", name: "소분 붉은 고기 팩", emoji: "🥩", zone: "freezer" },
+    { id: "fz-pork", name: "삼겹살 진공팩", emoji: "🥓", zone: "freezer" },
+    { id: "fz-pouch", name: "냉동 흰색 파우치", emoji: "🥟", zone: "freezer" },
+    { id: "fz-box-y", name: "노란 뚜껑 냉동통", emoji: "🥡", zone: "freezer" },
+    { id: "fz-box-o", name: "주황 패킹 냉동통", emoji: "🥡", zone: "freezer" },
+    { id: "fz-box-b", name: "검정 뚜껑 냉동통", emoji: "🥡", zone: "freezer" },
+    { id: "fz-bag", name: "아랫칸 냉동 지퍼백", emoji: "🧊", zone: "freezer" },
+    // 냉장실
+    { id: "fr-egg", name: "계란 (케이스 2단)", emoji: "🥚", zone: "fridge" },
+    { id: "fr-kimchi-b", name: "김치 (검정통)", emoji: "🥬", zone: "fridge" },
+    { id: "fr-kimchi-p", name: "김치 (분홍통)", emoji: "🥬", zone: "fridge" },
+    { id: "fr-jeotgal", name: "한산도 젓갈", emoji: "🦐", zone: "fridge" },
+    { id: "fr-garlic", name: "소포장 양념·다진마늘", emoji: "🧄", zone: "fridge" },
+    { id: "fr-meat-shred", name: "지퍼백 숙주·고기채", emoji: "🥗", zone: "fridge" },
+    { id: "fr-ssamjang", name: "고소한 쌈장", emoji: "🫙", zone: "fridge" },
+    { id: "fr-yogurt", name: "패밀리 요구르트 (~1/14)", emoji: "🥛", zone: "fridge" },
+    { id: "fr-pepsi", name: "펩시 콜라", emoji: "🥤", zone: "fridge" },
+    { id: "fr-soju", name: "처음처럼 소주", emoji: "🍾", zone: "fridge" },
+    { id: "fr-beer", name: "필라이트 맥주", emoji: "🍺", zone: "fridge" },
+    { id: "fr-pomeg", name: "석류 음료·홍초", emoji: "🍷", zone: "fridge" },
+    { id: "fr-jp-jar", name: "일본 소스 유리병", emoji: "🫙", zone: "fridge" },
+    { id: "fr-hotsauce", name: "핫소스·스리라차", emoji: "🌶️", zone: "fridge" },
+    // 실온 · 양념대 · 상부장
+    { id: "pt-rice", name: "쌀 (쌀통)", emoji: "🍚", zone: "pantry" },
+    { id: "pt-olive", name: "올리브오일", emoji: "🫒", zone: "pantry" },
+    { id: "pt-vinegar", name: "사과식초", emoji: "🍎", zone: "pantry" },
+    { id: "pt-katsuobushi", name: "가쓰오부시장국", emoji: "🍜", zone: "pantry" },
+    { id: "pt-soysauce", name: "진간장 (약 1/3 남음)", emoji: "🫙", zone: "pantry", defaultStatus: "low" },
+    { id: "pt-oligo", name: "올리고당 (바닥 쪽 남음)", emoji: "🍯", zone: "pantry", defaultStatus: "low" },
+    { id: "pt-sesame-oil", name: "참기름·들기름 캔 (2개)", emoji: "🫙", zone: "pantry" },
+    { id: "pt-sushi", name: "스시·사시미 소스", emoji: "🐟", zone: "pantry" },
+    { id: "pt-mirin", name: "맛술·미림", emoji: "🍶", zone: "pantry" },
+    { id: "pt-isaac", name: "이삭토스트 소스", emoji: "🥪", zone: "pantry" },
+    { id: "pt-chili", name: "고춧가루·깨소금", emoji: "🌶️", zone: "pantry" },
+    { id: "pt-flour", name: "밀가루 (1kg)", emoji: "🌾", zone: "pantry" },
+    { id: "pt-buchim", name: "부침가루", emoji: "🥞", zone: "pantry" },
+    { id: "pt-pasta", name: "파스타·면류", emoji: "🍝", zone: "pantry" },
+    { id: "pt-flake", name: "건채소·후레이크", emoji: "🥗", zone: "pantry" },
+    { id: "pt-soup", name: "옥수수 1분 컵스프", emoji: "🌽", zone: "pantry" },
+    { id: "pt-seaweed", name: "김·조미김", emoji: "🍙", zone: "pantry" },
+    { id: "pt-noodle", name: "라면·레토르트", emoji: "🍜", zone: "pantry" }
   ];
 
   const MENU_DAYS = [
@@ -676,8 +714,10 @@ body { padding: 16px 14px calc(28px + env(safe-area-inset-bottom)); }
     return DEFAULT_ITEMS.filter(it => !hidden.has(it.id)).concat(loadCustomItems());
   }
   function getItemStatus(id) {
-    const s = lsGet("fridge_status:" + id, "ok");
-    return STATUS_ORDER.includes(s) ? s : "ok";
+    const found = DEFAULT_ITEMS.find(d => d.id === id);
+    const fb = (found && found.defaultStatus) || "ok";
+    const s = lsGet("fridge_status:" + id, fb);
+    return STATUS_ORDER.includes(s) ? s : fb;
   }
 
   function renderFridge() {
