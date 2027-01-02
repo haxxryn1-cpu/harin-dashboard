@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>우리 집 냉장고 &amp; 메뉴 보드</title>
+<meta name="description" content="냉장·냉동·실온 재료 재고 관리, 이번 주 저녁 메뉴 자석판, 배민 B마트 장보기 체크리스트.">
+<meta name="theme-color" content="#E4EFE9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141E20" media="(prefers-color-scheme: dark)">
+
+<!-- 아이폰 사파리 '홈 화면에 추가' → 앱처럼 열기 -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="냉장고·메뉴">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+
+<link rel="icon" type="image/png" href="../icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../icon-180.png">
+
+<style>
+:root {
+  --wall-bg: #E4EFE9;
+  --wall-line: rgba(92, 134, 118, 0.14);
+  --fridge-shell: #FFFDF7;
+  --fridge-edge: #D7E0DB;
+  --fridge-shadow: 0 12px 30px rgba(34, 62, 52, 0.13), 0 2px 6px rgba(34, 62, 52, 0.08);
+  --handle: #E4D5B7;
+  --handle-edge: #CBB791;
+
+  --freezer-bg: #E6F3FA;
+  --freezer-shelf: #C4DFEE;
+  --fridge-bg: #F4FAFC;
+  --fridge-shelf: #CFE4EE;
+  --pantry-bg: #FBF3E2;
+  --pantry-shelf: #E8D7B6;
+
+  --surface: #FFFFFF;
+  --surface-soft: #F3F7F5;
+  --ink: #22302C;
+  --ink-sub: #536660;
+  --ink-muted: #70827C;
+
+  --accent: #2E8B6E;
+  --accent-soft: #DFF3EB;
+  --accent-ink: #FFFFFF;
+
+  --ok-bg: #E3F6EC;
+  --ok-ink: #1C6B4B;
+  --low-bg: #FFF3D6;
+  --low-ink: #8C5C08;
+  --out-bg: #FDE5E2;
+  --out-ink: #9E2D24;
+
+  --magnet-pink: #FFE8EC;
+  --magnet-yellow: #FFF6CC;
+  --magnet-blue: #E2F1FF;
+  --magnet-green: #E2F5E9;
+  --magnet-lavender: #EFE8FF;
+
+  --border: #D9E4DF;
+  --radius-xl: 28px;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --wall-bg: #141E20;
+    --wall-line: rgba(164, 204, 190, 0.07);
+    --fridge-shell: #202C2F;
+    --fridge-edge: #324347;
+    --fridge-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+    --handle: #8A7A5E;
+    --handle-edge: #6E6048;
+
+    --freezer-bg: #192B36;
+    --freezer-shelf: #2D4A5C;
+    --fridge-bg: #1C2B2F;
+    --fridge-shelf: #31484E;
+    --pantry-bg: #2B261E;
+    --pantry-shelf: #4A3F2D;
+
+    --surface: #263438;
+    --surface-soft: #1B2629;
+    --ink: #EEF5F2;
+    --ink-sub: #BACBC5;
+    --ink-muted: #92A8A0;
+
+    --accent: #55B996;
+    --accent-soft: #1D3D32;
+    --accent-ink: #0C1C16;
+
+    --ok-bg: #1B3B2E;
+    --ok-ink: #8CE2BA;
+    --low-bg: #3D3117;
+    --low-ink: #FFD57A;
+    --out-bg: #442322;
+    --out-ink: #FFA59E;
+
+    --magnet-pink: #3D252C;
+    --magnet-yellow: #3B341C;
+    --magnet-blue: #1D3042;
+    --magnet-green: #1D3628;
+    --magnet-lavender: #2E2740;
+
+    --border: #33454A;
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--wall-bg);
+  background-image:
+    linear-gradient(var(--wall-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--wall-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  color: var(--ink);
+  font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  line-height: 1.45;
+}
+
+body { padding: 16px 14px calc(28px + env(safe-area-inset-bottom)); }
+
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 4px 0;
+}
+
+.hero-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.hero-svg {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  flex-shrink: 0;
+  background: var(--fridge-shell);
+  border: 2px solid var(--fridge-edge);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  padding: 6px;
+}
+
+.hero-title {
+  margin: 0;
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 1.55rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+.hero-sub {
+  margin: 2px 0 0;
+  font-size: 0.84rem;
+  color: var(--ink-sub);
+}
+
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--fridge-shell);
+  border: 1.5px solid var(--fridge-edge);
+  color: var(--ink-sub);
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.notice-bar {
+  background: var(--magnet-yellow);
+  border: 1.5px solid var(--handle-edge);
+  border-radius: var(--radius-md);
+  padding: 11px 14px;
+  font-size: 0.85rem;
+  color: var(--ink);
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  background: var(--fridge-shell);
+  border: 2px solid var(--fridge-edge);
+  border-radius: 999px;
+  padding: 5px;
+  box-shadow: 0 4px 12px rgba(34, 62, 52, 0.08);
+}
+
+.tab-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-sub);
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 1rem;
+  min-height: 44px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.tab-btn.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.tab-badge {
+  font-family: "Pretendard", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.tab-btn.active .tab-badge {
+  background: rgba(255, 255, 255, 0.25);
+  color: var(--accent-ink);
+}
+
+.panel { display: none; flex-direction: column; gap: 14px; }
+.panel.active { display: flex; }
+
+.fridge-frame, .board-shell {
+  background: var(--fridge-shell);
+  border: 3px solid var(--fridge-edge);
+  border-radius: var(--radius-xl);
+  padding: 16px 14px 18px;
+  box-shadow: var(--fridge-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+}
+
+.legend-dot {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.legend-dot.ok { background: var(--ok-bg); color: var(--ok-ink); }
+.legend-dot.low { background: var(--low-bg); color: var(--low-ink); }
+.legend-dot.out { background: var(--out-bg); color: var(--out-ink); }
+
+.zone {
+  border-radius: var(--radius-lg);
+  padding: 12px 12px 14px;
+  border: 2px solid transparent;
+}
+.zone-freezer { background: var(--freezer-bg); border-color: var(--freezer-shelf); }
+.zone-fridge { background: var(--fridge-bg); border-color: var(--fridge-shelf); }
+.zone-pantry { background: var(--pantry-bg); border-color: var(--pantry-shelf); }
+
+.zone-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.zone-title {
+  margin: 0;
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 1.08rem;
+  font-weight: 400;
+}
+
+.zone-count { font-size: 0.8rem; color: var(--ink-sub); font-weight: 600; }
+
+.shelf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 9px;
+  padding-bottom: 10px;
+  border-bottom: 6px solid rgba(0, 0, 0, 0.06);
+  border-radius: 4px;
+}
+.zone-freezer .shelf-grid { border-bottom-color: var(--freezer-shelf); }
+.zone-fridge .shelf-grid { border-bottom-color: var(--fridge-shelf); }
+.zone-pantry .shelf-grid { border-bottom-color: var(--pantry-shelf); }
+
+.item-tile {
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 16px;
+  padding: 10px 8px 9px;
+  min-height: 88px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  position: relative;
+  text-align: center;
+  box-shadow: 0 3px 0 rgba(34, 62, 52, 0.06);
+}
+.item-tile:active { transform: translateY(2px) scale(0.97); }
+.item-tile.status-ok { border-color: var(--ok-ink); }
+.item-tile.status-low { border-color: var(--low-ink); background: var(--low-bg); }
+.item-tile.status-out { border-color: var(--out-ink); background: var(--out-bg); opacity: 0.84; }
+
+.item-emoji { font-size: 1.65rem; line-height: 1.1; }
+.item-name { font-size: 0.86rem; font-weight: 700; word-break: keep-all; }
+.item-status-pill { font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
+.status-ok .item-status-pill { background: var(--ok-bg); color: var(--ok-ink); }
+.status-low .item-status-pill { background: rgba(255,255,255,0.75); color: var(--low-ink); }
+.status-out .item-status-pill { background: rgba(255,255,255,0.75); color: var(--out-ink); }
+
+.item-del {
+  position: absolute; top: 4px; right: 4px;
+  width: 24px; height: 24px; border: 0; border-radius: 999px;
+  background: rgba(0,0,0,0.08); color: var(--ink-sub); font-size: 0.75rem;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+}
+
+.shelf-empty {
+  grid-column: 1 / -1;
+  padding: 16px 10px;
+  text-align: center;
+  color: var(--ink-sub);
+  font-size: 0.85rem;
+  background: rgba(255, 255, 255, 0.45);
+  border: 1.5px dashed var(--border);
+  border-radius: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .shelf-empty { background: rgba(255, 255, 255, 0.04); }
+  .status-low .item-status-pill,
+  .status-out .item-status-pill { background: rgba(0,0,0,0.28); }
+}
+
+.fridge-tip { font-size: 0.8rem; color: var(--ink-muted); text-align: center; margin: 0; }
+
+.add-box {
+  background: var(--fridge-shell);
+  border: 2px solid var(--fridge-edge);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.add-box-title { margin: 0; font-family: "Jua", "Pretendard", sans-serif; font-size: 1rem; font-weight: 400; }
+
+.form-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.input, .select {
+  appearance: none;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.92rem;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  outline: none;
+}
+.input:focus, .select:focus { border-color: var(--accent); }
+.input-grow { flex: 1 1 160px; min-width: 0; }
+
+.btn {
+  appearance: none; border: 0;
+  background: var(--accent); color: var(--accent-ink);
+  font-family: "Jua", "Pretendard", sans-serif; font-size: 0.96rem;
+  min-height: 44px; padding: 0 18px; border-radius: var(--radius-sm);
+  cursor: pointer; white-space: nowrap;
+}
+
+.emoji-pick { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+.emoji-opt {
+  appearance: none; border: 1.5px solid var(--border); background: var(--surface);
+  border-radius: 10px; min-width: 44px; min-height: 44px; font-size: 1.25rem;
+  cursor: pointer; flex-shrink: 0;
+}
+.emoji-opt.selected { border-color: var(--accent); background: var(--accent-soft); }
+
+.board-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.board-title { margin: 0; font-family: "Jua", "Pretendard", sans-serif; font-size: 1.2rem; font-weight: 400; }
+.board-note { font-size: 0.82rem; color: var(--ink-sub); }
+
+.menu-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 680px) { .menu-grid { grid-template-columns: repeat(2, 1fr); } }
+
+.magnet-card {
+  border-radius: 18px; padding: 12px 13px;
+  border: 1.5px solid rgba(0,0,0,0.08);
+  display: flex; flex-direction: column; gap: 6px;
+}
+.magnet-card.c0 { background: var(--magnet-pink); }
+.magnet-card.c1 { background: var(--magnet-blue); }
+.magnet-card.c2 { background: var(--magnet-green); }
+.magnet-card.c3 { background: var(--magnet-yellow); }
+.magnet-card.c4 { background: var(--magnet-lavender); }
+
+.magnet-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.day-label { font-family: "Jua", "Pretendard", sans-serif; font-size: 1rem; }
+.day-tag {
+  font-size: 0.72rem; font-weight: 700; padding: 2px 8px;
+  border-radius: 999px; background: rgba(255,255,255,0.68); color: var(--ink-sub);
+}
+@media (prefers-color-scheme: dark) { .day-tag { background: rgba(0,0,0,0.3); } }
+
+.menu-input {
+  width: 100%; border: 1.5px dashed rgba(34,48,44,0.22);
+  background: rgba(255,255,255,0.62); color: var(--ink);
+  font-family: inherit; font-size: 0.92rem; font-weight: 600;
+  padding: 9px 11px; border-radius: 12px; min-height: 44px; outline: none;
+}
+@media (prefers-color-scheme: dark) {
+  .menu-input { border-color: rgba(255,255,255,0.18); background: rgba(0,0,0,0.22); }
+}
+
+.pref-box {
+  background: var(--surface-soft); border: 1.5px solid var(--border);
+  border-radius: var(--radius-md); padding: 12px 13px;
+  display: flex; flex-direction: column; gap: 8px; font-size: 0.85rem;
+}
+.pref-row { display: flex; gap: 8px; align-items: flex-start; }
+.pref-label { font-weight: 700; white-space: nowrap; }
+.pref-val { color: var(--ink-sub); }
+
+.shop-list { display: flex; flex-direction: column; gap: 8px; }
+.shop-item {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: 14px; padding: 6px 10px 6px 8px; min-height: 50px;
+}
+.shop-check {
+  appearance: none; border: 0; background: transparent;
+  display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0;
+  min-height: 44px; text-align: left; cursor: pointer;
+  color: var(--ink); font-family: inherit; font-size: 0.94rem; font-weight: 600; padding: 0;
+}
+.check-box {
+  width: 24px; height: 24px; border-radius: 8px; border: 2px solid var(--accent);
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  color: var(--accent-ink);
+}
+.shop-item.done .check-box { background: var(--accent); }
+.shop-item.done .shop-text { text-decoration: line-through; color: var(--ink-muted); }
+.shop-origin {
+  font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+  background: var(--out-bg); color: var(--out-ink); white-space: nowrap;
+}
+.shop-del {
+  appearance: none; border: 0; background: transparent; color: var(--ink-muted);
+  min-width: 44px; min-height: 44px; font-size: 1rem; cursor: pointer;
+}
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(20px);
+  background: var(--ink); color: var(--fridge-shell);
+  padding: 10px 16px; border-radius: 999px; font-size: 0.85rem; font-weight: 600;
+  opacity: 0; pointer-events: none; transition: opacity 0.18s ease, transform 0.18s ease;
+  z-index: 50; white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hero">
+    <div class="hero-left">
+      <svg class="hero-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <rect x="14" y="6" width="36" height="52" rx="9" fill="#BFE3D6" stroke="#2E8B6E" stroke-width="3"/>
+        <line x1="14" y1="25" x2="50" y2="25" stroke="#2E8B6E" stroke-width="3"/>
+        <rect x="21" y="13" width="4" height="7" rx="2" fill="#2E8B6E"/>
+        <rect x="21" y="31" width="4" height="12" rx="2" fill="#2E8B6E"/>
+        <circle cx="40" cy="16" r="2.5" fill="#FF9AA2"/>
+        <rect x="35" y="33" width="8" height="6" rx="1.5" fill="#FFE08A"/>
+      </svg>
+      <div>
+        <h1 class="hero-title">우리 집 냉장고 &amp; 메뉴 보드</h1>
+        <p class="hero-sub">이 기기 브라우저에 자동 저장돼요</p>
+      </div>
+    </div>
+    <a class="home-link" href="../">대시보드</a>
+  </header>
+
+  <div class="notice-bar">
+    <strong>💡 안내:</strong> 12/21 기준 임시 재료만 들어 있어요. 집 도착해서 피클에 사진이나 재료 알려주시면 여기랑 미니앱 둘 다 업데이트해 둘게요!
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="보드 전환">
+    <button type="button" class="tab-btn active" data-tab="fridge" role="tab" aria-selected="true">
+      냉장고 <span class="tab-badge" id="badge-fridge">4</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="menu" role="tab" aria-selected="false">메뉴 보드</button>
+    <button type="button" class="tab-btn" data-tab="shop" role="tab" aria-selected="false">
+      B마트 <span class="tab-badge" id="badge-shop">0</span>
+    </button>
+  </nav>
+
+  <section class="panel active" id="panel-fridge" role="tabpanel">
+    <div class="fridge-frame">
+      <div class="legend">
+        <span class="legend-dot ok">있음</span>
+        <span class="legend-dot low">조금 남음</span>
+        <span class="legend-dot out">떨어짐 → B마트 자동 추가</span>
+      </div>
+
+      <div class="zone zone-freezer">
+        <div class="zone-head">
+          <h2 class="zone-title">❄️ 냉동실</h2>
+          <span class="zone-count" id="count-freezer">0개</span>
+        </div>
+        <div class="shelf-grid" id="grid-freezer"></div>
+      </div>
+
+      <div class="zone zone-fridge">
+        <div class="zone-head">
+          <h2 class="zone-title">🧊 냉장실</h2>
+          <span class="zone-count" id="count-fridge">0개</span>
+        </div>
+        <div class="shelf-grid" id="grid-fridge"></div>
+      </div>
+
+      <div class="zone zone-pantry">
+        <div class="zone-head">
+          <h2 class="zone-title">🧺 실온 · 양념</h2>
+          <span class="zone-count" id="count-pantry">0개</span>
+        </div>
+        <div class="shelf-grid" id="grid-pantry"></div>
+      </div>
+
+      <p class="fridge-tip">재료 타일을 탭하면 <strong>있음 → 조금 남음 → 떨어짐</strong> 순서로 바뀌어요.</p>
+    </div>
+
+    <form class="add-box" id="add-fridge-form">
+      <h3 class="add-box-title">➕ 냉장고에 재료 직접 넣기</h3>
+      <div class="emoji-pick" id="emoji-picker"></div>
+      <div class="form-row">
+        <input class="input input-grow" id="new-item-name" type="text" placeholder="예: 대파, 두부, 냉동만두" maxlength="16" required>
+        <select class="select" id="new-item-zone" aria-label="보관 칸">
+          <option value="fridge">냉장실</option>
+          <option value="freezer">냉동실</option>
+          <option value="pantry">실온·양념</option>
+        </select>
+        <button class="btn" type="submit">넣기</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="panel" id="panel-menu" role="tabpanel">
+    <div class="board-shell">
+      <div class="board-head">
+        <h2 class="board-title">📅 이번 주 저녁 메뉴 자석판</h2>
+        <span class="board-note">칸을 탭해서 바로 바꿀 수 있어요</span>
+      </div>
+
+      <div class="menu-grid" id="menu-grid"></div>
+
+      <div class="pref-box">
+        <div class="pref-row">
+          <span class="pref-label">👍 괜찮아요</span>
+          <span class="pref-val">제육볶음, 김치찌개(밀키트만), 고기 없는 된장찌개, 육회비빔밥, 진한 냉동 갈비탕</span>
+        </div>
+        <div class="pref-row">
+          <span class="pref-label">🙅 안 먹어요</span>
+          <span class="pref-val">쌈무, 깻잎, 어묵, 볶음김치, 참치마요덮밥, 어묵볶음, 돼지고기 든 된장찌개</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-shop" role="tabpanel">
+    <div class="board-shell">
+      <div class="board-head">
+        <h2 class="board-title">🛒 배민 B마트 장보기</h2>
+        <span class="board-note" id="shop-summary">남은 것 0개</span>
+      </div>
+
+      <div class="shop-list" id="shop-list"></div>
+
+      <form class="form-row" id="add-shop-form">
+        <input class="input input-grow" id="new-shop-name" type="text" placeholder="살 것 추가 (예: 두부, 콩나물, 대파)" maxlength="24" required>
+        <button class="btn" type="submit">추가</button>
+      </form>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  const STATUS_ORDER = ["ok", "low", "out"];
+  const STATUS_LABEL = { ok: "있음", low: "조금 남음", out: "떨어짐" };
+  const EMOJI_CHOICES = ["🥬", "🧅", "🧄", "🥕", "🥩", "🍗", "🐟", "🥚", "🥛", "🧀", "🥟", "🍜", "🍚", "🥫", "🫙", "🍎"];
+
+  const DEFAULT_ITEMS = [
+    { id: "egg", name: "계란", emoji: "🥚", zone: "fridge" },
+    { id: "tuna", name: "참치캔", emoji: "🐟", zone: "pantry" },
+    { id: "spam", name: "스팸", emoji: "🥫", zone: "pantry" },
+    { id: "sauce", name: "기본 양념", emoji: "🫙", zone: "pantry" }
+  ];
+
+  const MENU_DAYS = [
+    { key: "today", label: "오늘 저녁", tag: "1/2 토", color: "c0", placeholder: "집 도착해서 같이 정하기!" },
+    { key: "mon", label: "월요일", tag: "1/4", color: "c1", placeholder: "예: 김치찌개 밀키트 · 스팸구이" },
+    { key: "tue", label: "화요일", tag: "1/5", color: "c2", placeholder: "예: 제육볶음 · 콩나물국" },
+    { key: "wed", label: "수요일", tag: "1/6", color: "c3", placeholder: "예: 고기 없는 두부 된장찌개 · 계란후라이" },
+    { key: "thu", label: "목요일", tag: "1/7", color: "c4", placeholder: "비어 있음 (같이 정해요)" },
+    { key: "fri", label: "금요일", tag: "1/8", color: "c0", placeholder: "비어 있음 (외식·배달 후보)" }
+  ];
+
+  let selectedEmoji = EMOJI_CHOICES[0];
+
+  function lsGet(k, fb) { try { const v = localStorage.getItem(k); return v === null ? fb : v; } catch (_) { return fb; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (_) {} }
+  function lsRemove(k) { try { localStorage.removeItem(k); } catch (_) {} }
+
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => el.classList.remove("show"), 1600);
+  }
+
+  function loadCustomItems() {
+    try { const a = JSON.parse(lsGet("fridge_custom_items", "[]")); return Array.isArray(a) ? a : []; } catch (_) { return []; }
+  }
+  function loadHiddenDefaults() {
+    try { const a = JSON.parse(lsGet("fridge_hidden_defaults", "[]")); return Array.isArray(a) ? a : []; } catch (_) { return []; }
+  }
+  function getAllFridgeItems() {
+    const hidden = new Set(loadHiddenDefaults());
+    return DEFAULT_ITEMS.filter(it => !hidden.has(it.id)).concat(loadCustomItems());
+  }
+  function getItemStatus(id) {
+    const s = lsGet("fridge_status:" + id, "ok");
+    return STATUS_ORDER.includes(s) ? s : "ok";
+  }
+
+  function renderFridge() {
+    const items = getAllFridgeItems();
+    const zones = { freezer: [], fridge: [], pantry: [] };
+    items.forEach(it => (zones[it.zone] || zones.fridge).push(it));
+
+    const emptyCopy = {
+      freezer: "아직 비어 있어요 · 냉동 재료가 있으면 추가해 보세요!",
+      fridge: "냉장 재료를 추가하거나 피클에 사진 보내주세요",
+      pantry: "실온 재료·양념을 넣어 둘 수 있어요"
+    };
+
+    Object.keys(zones).forEach(z => {
+      const grid = document.getElementById("grid-" + z);
+      const list = zones[z];
+      document.getElementById("count-" + z).textContent = list.length + "개";
+      grid.innerHTML = "";
+      if (!list.length) {
+        const empty = document.createElement("div");
+        empty.className = "shelf-empty";
+        empty.textContent = emptyCopy[z];
+        grid.appendChild(empty);
+        return;
+      }
+      list.forEach(it => {
+        const st = getItemStatus(it.id);
+        const tile = document.createElement("div");
+        tile.className = "item-tile status-" + st;
+        const del = document.createElement("button");
+        del.type = "button"; del.className = "item-del"; del.textContent = "×";
+        del.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (DEFAULT_ITEMS.some(d => d.id === it.id)) {
+            const h = loadHiddenDefaults();
+            if (!h.includes(it.id)) { h.push(it.id); lsSet("fridge_hidden_defaults", JSON.stringify(h)); }
+          } else {
+            lsSet("fridge_custom_items", JSON.stringify(loadCustomItems().filter(c => c.id !== it.id)));
+          }
+          lsRemove("fridge_status:" + it.id);
+          renderFridge(); renderShop();
+        });
+        const em = document.createElement("div"); em.className = "item-emoji"; em.textContent = it.emoji || "🥫";
+        const nm = document.createElement("div"); nm.className = "item-name"; nm.textContent = it.name;
+        const pill = document.createElement("div"); pill.className = "item-status-pill"; pill.textContent = STATUS_LABEL[st];
+        tile.append(del, em, nm, pill);
+        tile.addEventListener("click", () => {
+          const cur = getItemStatus(it.id);
+          const next = STATUS_ORDER[(STATUS_ORDER.indexOf(cur) + 1) % STATUS_ORDER.length];
+          lsSet("fridge_status:" + it.id, next);
+          renderFridge(); renderShop();
+          showToast(it.name + " → " + STATUS_LABEL[next]);
+        });
+        grid.appendChild(tile);
+      });
+    });
+    document.getElementById("badge-fridge").textContent = String(items.length);
+  }
+
+  function renderEmojiPicker() {
+    const wrap = document.getElementById("emoji-picker");
+    wrap.innerHTML = "";
+    EMOJI_CHOICES.forEach(em => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "emoji-opt" + (em === selectedEmoji ? " selected" : "");
+      btn.textContent = em;
+      btn.addEventListener("click", () => {
+        selectedEmoji = em;
+        wrap.querySelectorAll(".emoji-opt").forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+      });
+      wrap.appendChild(btn);
+    });
+  }
+
+  function renderMenuBoard() {
+    const grid = document.getElementById("menu-grid");
+    grid.innerHTML = "";
+    MENU_DAYS.forEach(d => {
+      const card = document.createElement("div");
+      card.className = "magnet-card " + d.color;
+      const top = document.createElement("div"); top.className = "magnet-top";
+      const title = document.createElement("div"); title.className = "day-label"; title.textContent = d.label;
+      const tag = document.createElement("span"); tag.className = "day-tag"; tag.textContent = d.tag;
+      top.append(title, tag);
+      const input = document.createElement("input");
+      input.type = "text"; input.className = "menu-input";
+      input.placeholder = d.placeholder;
+      input.value = lsGet("fridge_menu:" + d.key, "");
+      input.addEventListener("change", () => {
+        lsSet("fridge_menu:" + d.key, input.value.trim());
+        showToast(d.label + " 메뉴 저장됐어요");
+      });
+      card.append(top, input);
+      grid.appendChild(card);
+    });
+  }
+
+  function loadCustomShopItems() {
+    try { const a = JSON.parse(lsGet("fridge_custom_shop", "[]")); return Array.isArray(a) ? a : []; } catch (_) { return []; }
+  }
+
+  function renderShop() {
+    const wrap = document.getElementById("shop-list");
+    wrap.innerHTML = "";
+    const outItems = getAllFridgeItems().filter(it => getItemStatus(it.id) === "out").map(it => ({ id: "auto_" + it.id, name: it.name, auto: true }));
+    const custom = loadCustomShopItems().map(it => ({ id: it.id, name: it.name, auto: false }));
+    const all = outItems.concat(custom);
+    let remain = 0;
+
+    if (!all.length) {
+      const empty = document.createElement("div");
+      empty.className = "shelf-empty";
+      empty.textContent = "지금은 살 게 없어요! 냉장고에서 '떨어짐'으로 바꾸거나 아래에서 직접 추가해 보세요.";
+      wrap.appendChild(empty);
+    } else {
+      all.forEach(it => {
+        const checked = lsGet("fridge_shop:" + it.id, "0") === "1";
+        if (!checked) remain++;
+        const row = document.createElement("div");
+        row.className = "shop-item" + (checked ? " done" : "");
+        const btn = document.createElement("button");
+        btn.type = "button"; btn.className = "shop-check";
+        btn.addEventListener("click", () => {
+          lsSet("fridge_shop:" + it.id, checked ? "0" : "1");
+          renderShop();
+        });
+        const box = document.createElement("span"); box.className = "check-box"; box.textContent = checked ? "✓" : "";
+        const txt = document.createElement("span"); txt.className = "shop-text"; txt.textContent = it.name;
+        btn.append(box, txt); row.appendChild(btn);
+        if (it.auto) {
+          const origin = document.createElement("span"); origin.className = "shop-origin"; origin.textContent = "떨어짐";
+          row.appendChild(origin);
+        } else {
+          const del = document.createElement("button"); del.type = "button"; del.className = "shop-del"; del.textContent = "×";
+          del.addEventListener("click", () => {
+            lsSet("fridge_custom_shop", JSON.stringify(loadCustomShopItems().filter(x => x.id !== it.id)));
+            lsRemove("fridge_shop:" + it.id);
+            renderShop();
+          });
+          row.appendChild(del);
+        }
+        wrap.appendChild(row);
+      });
+    }
+    document.getElementById("shop-summary").textContent = "남은 것 " + remain + "개";
+    document.getElementById("badge-shop").textContent = String(remain);
+  }
+
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const name = btn.dataset.tab;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+      document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + name));
+    });
+  });
+
+  document.getElementById("add-fridge-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const input = document.getElementById("new-item-name");
+    const zone = document.getElementById("new-item-zone").value;
+    const name = input.value.trim();
+    if (!name) return;
+    const custom = loadCustomItems();
+    custom.push({ id: "c_" + Date.now().toString(36), name, emoji: selectedEmoji, zone });
+    lsSet("fridge_custom_items", JSON.stringify(custom));
+    input.value = "";
+    renderFridge(); renderShop();
+    showToast(name + " 넣었어요!");
+  });
+
+  document.getElementById("add-shop-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const input = document.getElementById("new-shop-name");
+    const name = input.value.trim();
+    if (!name) return;
+    const custom = loadCustomShopItems();
+    custom.push({ id: "s_" + Date.now().toString(36), name });
+    lsSet("fridge_custom_shop", JSON.stringify(custom));
+    input.value = "";
+    renderShop();
+    showToast(name + " 추가됐어요!");
+  });
+
+  renderEmojiPicker(); renderFridge(); renderMenuBoard(); renderShop();
+})();
+</script>
+</body>
+</html>
